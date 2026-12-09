@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Scroll-driven анимации, Border Beam, Marquee и prefers-reduced-motion
+   ========================================================================== */
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Индикатор прогресса скролла (Modern Web Guidance: CSS Scroll-Driven) */
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Вращение луча по периметру (Border Beam) */
+  @keyframes rotate-beam {
+    to {
+      --beam-angle: 360deg;
+    }
+  }
+
+  .border-beam::before {
+    animation: rotate-beam 6.5s linear infinite;
+  }
+
+  /* Плавная линия-индикатор скролла в Hero */
+  @keyframes scroll-line-flow {
+    0% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .hero-scroll-line::after {
+    animation: scroll-line-flow 2.2s ease-in-out infinite;
+  }
+
+  /* Бесконечная фотолента Marquee */
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 42s linear infinite;
+  }
+
+  .marquee-track.is-paused,
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Анимация появления нативного <dialog> */
+  dialog.route-modal {
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo), display 0.25s, overlay 0.25s;
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  dialog.route-modal[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.route-modal[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+}
+
+/* Безопасность для пользователей с prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .marquee-card[data-clone="true"] {
+    display: none;
+  }
+
+  .expedition-step,
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Like Service Туризм — Авторские туры для компаний по Кабардино-Балкарии и Северному Кавказу</title>
+  <meta name="description" content="Туры для компаний по Северному Кавказу и Кабардино-Балкарии: Безенги, Приэльбрусье, Плато Канжол, Джилы-Су, Голубые озёра, Чегем и индивидуальные маршруты с трансфером.">
+
+  <!-- Шрифты Montserrat (эквивалент Mont из Figma) и Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Локальные стили -->
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <!-- Прогресс-бар скролла -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Тонкий шум и ночная горная аврора -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+
+  <!-- Боковой национальный орнамент КБР из макета Figma -->
+  <div class="side-ornament side-ornament--left" aria-hidden="true"></div>
+  <div class="side-ornament side-ornament--right" aria-hidden="true"></div>
+
+  <!-- Стеклянная навигация (Frame 87) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#hero" aria-label="Like Service Туризм — наверх">
+        <img src="assets/figma/logo-header.svg" alt="Like Service" width="106" height="33">
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#about">о нас</a>
+        <a class="nav-link" href="#expedition">высоты КБР</a>
+        <a class="nav-link" href="#routes">маршруты КБР</a>
+        <a class="nav-link" href="#tools">инструменты</a>
+        <a class="nav-link" href="#reviews">отзывы</a>
+        <a class="nav-link" href="#contacts">контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-shimmer header-cta-desktop magnetic-btn" href="#configurator">Подобрать тур</a>
+        <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобильное меню">
+    <a class="nav-link" href="#about">о нас</a>
+    <a class="nav-link" href="#expedition">высоты КБР</a>
+    <a class="nav-link" href="#routes">маршруты КБР</a>
+    <a class="nav-link" href="#tools">инструменты туриста</a>
+    <a class="nav-link" href="#configurator">конструктор тура</a>
+    <a class="nav-link" href="#reviews">отзывы</a>
+    <a class="nav-link" href="#contacts">контакты</a>
+    <a class="btn-shimmer" href="#configurator">Подобрать тур</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Секция 1: Многослойный Hero (0..1282px из Figma) -->
+    <section class="hero-section" id="hero" aria-label="Кабардино-Балкария — туры для компаний">
+      <h1 class="sr-only">Зачем вам Швейцария, когда есть Кабардино-Балкария — туры для компаний по Северному Кавказу от Like Service</h1>
+
+      <div class="hero-stage">
+        <!-- Задний фон из Figma (на десктопе) -->
+        <img
+          class="hero-layer hero-layer-bg"
+          src="assets/figma/hero-bg.png"
+          alt="Зачем вам Швейцария, когда есть Кабардино-Балкария — рассвет над горными вершинами КБР"
+          width="2246"
+          height="1500"
+          fetchpriority="high"
+        >
+
+        <!-- Слой воздушных шаров слева (параллакс) -->
+        <img
+          class="hero-layer-balloons"
+          id="hero-balloons"
+          src="assets/figma/hero-balloons.png"
+          alt="Воздушные шары над горами Кабардино-Балкарии"
+          width="1800"
+          height="1200"
+        >
+
+        <!-- Передний вырезанный горный хребет (глубина перекрытия букв) -->
+        <img
+          class="hero-layer hero-layer-fg"
+          id="hero-fg"
+          src="assets/figma/hero-mountains-fg.png"
+          alt=""
+          width="2246"
+          height="1500"
+        >
+
+        <!-- Интерактивные зоны на 3 пилюлях приветствия макета -->
+        <div class="hero-desktop-hotspots" aria-label="Быстрые переходы по приветствиям">
+          <a class="hero-hotspot" href="#about" title="Добро пожаловать — о Like Service" aria-label="Добро пожаловать — перейти к разделу о нас"></a>
+          <a class="hero-hotspot" href="#routes" title="Фыкъеблагъэ — маршруты по КБР" aria-label="Фыкъеблагъэ — перейти к маршрутам по КБР"></a>
+          <a class="hero-hotspot" href="#tools" title="Хош келигиз — инструменты туриста" aria-label="Хош келигиз — перейти к инструментам туриста"></a>
+        </div>
+
+        <!-- Правый слоган поверх гор как в узле 169:187 -->
+        <p class="hero-desktop-subtitle" aria-hidden="true">
+          ТУРЫ ДЛЯ КОМПАНИЙ<br>
+          ПО СЕВЕРНОМУ КАВКАЗУ
+        </p>
+
+        <!-- Быстрые якоря и индикатор скролла -->
+        <div class="hero-desktop-actions">
+          <div class="hero-quick-chips">
+            <a class="hero-chip" href="#routes">11 маршрутов по КБР</a>
+            <a class="hero-chip" href="#expedition">Высотный профиль</a>
+            <a class="hero-chip" href="#tools">Радар ущелий и бюджет</a>
+          </div>
+          <a class="hero-scroll-hint" href="#about">
+            <span>Листайте вниз</span>
+            <span class="hero-scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <!-- Адаптивный мобильный Hero (< 960px, без обрезки впечённого текста) -->
+        <div class="hero-mobile-content">
+          <div class="hero-mobile-pills">
+            <span class="hero-mobile-pill">ДОБРО ПОЖАЛОВАТЬ</span>
+            <span class="hero-mobile-pill">ФЫКЪЕБЛАГЪЭ</span>
+            <span class="hero-mobile-pill">ХОШ КЕЛИГИЗ</span>
+          </div>
+          <p class="hero-mobile-kicker">ЗАЧЕМ ВАМ ШВЕЙЦАРИЯ, КОГДА ЕСТЬ</p>
+          <p class="hero-mobile-title">КАБАРДИНО-БАЛКАРИЯ</p>
+          <p class="hero-mobile-sub">Туры для компаний по Северному Кавказу — от Нальчика до ледников Эльбруса и Безенги.</p>
+          <div class="hero-mobile-cta-row">
+            <a class="btn-shimmer" href="#routes">Смотреть маршруты КБР</a>
+            <a class="hero-chip" href="#configurator">Собрать тур</a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Секция 2: Манифест «Скучно?» (Component 15) + Живые цифры (Number Ticker) -->
+    <section class="section-dark manifest-section" id="about" aria-labelledby="manifest-heading">
+      <div class="container">
+        <article class="manifest-card spotlight-card" id="manifest-card">
+          <img
+            class="manifest-bg-img"
+            src="assets/figma/banner-elbrus.png"
+            alt="Двуглавый Эльбрус на рассвете"
+            width="2000"
+            height="1253"
+            loading="lazy"
+          >
+          <div class="manifest-scrim" aria-hidden="true"></div>
+
+          <div class="manifest-top">
+            <span class="manifest-kicker">Скучно ?</span>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Авторские экспедиции из Нальчика</span>
+          </div>
+
+          <div class="manifest-body">
+            <h2 class="manifest-headline blur-reveal" id="manifest-heading">
+              <span class="manifest-brand">Like Service</span> предлагает вам посетить самые живописные места Северного Кавказа
+            </h2>
+            <div class="manifest-quote-box blur-reveal">
+              <blockquote class="manifest-quote">
+                “Горы зовут тех,<br>чья душа им по росту”
+              </blockquote>
+              <p class="manifest-author">Владимир Белиловский</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Number Ticker (ключевые цифры по КБР) -->
+        <div class="stats-ribbon" aria-label="Ключевые показатели маршрутов по Кабардино-Балкарии">
+          <div class="stat-tile reveal-item">
+            <span class="stat-value stat-value--accent" data-ticker="5642" data-suffix=" м">5 642 м</span>
+            <span class="stat-label">Высшая точка Европы (Эльбрус) в наших панорамных турах</span>
+          </div>
+          <div class="stat-tile reveal-item">
+            <span class="stat-value" data-ticker="279" data-suffix=" м">279 м</span>
+            <span class="stat-label">Глубина знаменитого карстового Голубого озера Церик-Кёль</span>
+          </div>
+          <div class="stat-tile reveal-item">
+            <span class="stat-value" data-ticker="11" data-suffix="">11</span>
+            <span class="stat-label">Детально проработанных маршрутов по ущельям и плато КБР</span>
+          </div>
+          <div class="stat-tile reveal-item">
+            <span class="stat-value" data-ticker="40" data-suffix="+">40+</span>
+            <span class="stat-label">Человек в корпоративном кортеже — от джипов до VIP-автобусов</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3: Три столпа Like Service (Component 2, 3, 4) -->
+    <section class="section-dark" aria-label="Направления и сервис Like Service">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card spotlight-card reveal-item">
+            <img
+              class="pillar-media"
+              src="assets/figma/pillar-transfer.png"
+              alt="Комфортабельный трансфер и внедорожники в горах КБР"
+              width="4096"
+              height="2731"
+              loading="lazy"
+            >
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <h2 class="pillar-top-title">БОЛЬШОЙ<br>ВЫБОР<br>ТРАНСФЕРОВ</h2>
+            <div class="pillar-bottom">
+              <p class="pillar-sub-title">ОТ КОНЯ,<br>ДО ЛИМУЗИНА</p>
+              <div class="pillar-tags">
+                <span class="pillar-tag">ЛЕГКОВУШКА</span>
+                <span class="pillar-tag">МИНИВЕНЫ</span>
+                <span class="pillar-tag">АВТОБУСЫ</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card spotlight-card reveal-item">
+            <img
+              class="pillar-media"
+              src="assets/figma/pillar-active.png"
+              alt="Полёты на параплане в Чегемском ущелье Кабардино-Балкарии"
+              width="1280"
+              height="720"
+              loading="lazy"
+            >
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <h2 class="pillar-top-title">У НАС ВЫ<br>ТОЧНО<br>НЕ ЗАСКУЧАЕТЕ</h2>
+            <div class="pillar-bottom">
+              <p class="pillar-sub-title">АКТИВНЫЙ ОТДЫХ<br>В ГОРАХ</p>
+              <div class="pillar-tags">
+                <span class="pillar-tag">ПАРАПЛАНЫ</span>
+                <span class="pillar-tag">ПАРАШЮТЫ</span>
+                <span class="pillar-tag">КВАДРОЦИКЛЫ</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card spotlight-card reveal-item">
+            <img
+              class="pillar-media"
+              src="assets/figma/pillar-culture.png"
+              alt="Традиционная культура и кавказская кухня народов КБР"
+              width="604"
+              height="402"
+              loading="lazy"
+            >
+            <div class="pillar-scrim" aria-hidden="true"></div>
+            <h2 class="pillar-top-title">КУЛЬТУРА<br>НАРОДОВ<br>КАВКАЗА</h2>
+            <div class="pillar-bottom">
+              <p class="pillar-sub-title">У ГОР ЕСТЬ СВОЯ<br>ИСТОРИЯ</p>
+              <div class="pillar-tags">
+                <span class="pillar-tag">КУХНЯ</span>
+                <span class="pillar-tag">ФОЛЬКЛОР</span>
+                <span class="pillar-tag">ОБЫЧАИ</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Apple Keynote Pinned Scrollytelling Showcase — Высоты КБР -->
+    <section class="pinned-expedition" id="expedition" aria-label="Экспедиция по высотам Кабардино-Балкарии">
+      <div class="pinned-stage">
+        <div class="container expedition-grid">
+          <div class="expedition-narrative">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span> Режиссура высот КБР</span>
+            </div>
+
+            <div class="expedition-steps-stack" id="expedition-steps">
+              <article class="expedition-step is-active" data-belt-index="0">
+                <span class="expedition-belt">Пояс 01 · 512 — 1 550 м</span>
+                <h2 class="expedition-title">Предгорья, озёра и парадром Чегем</h2>
+                <p class="expedition-desc">
+                  Мягкий старт из Нальчика через Атажукинский сад, карстовое Голубое озеро Церик-Кёль и стену Чегемских водопадов. Идеально для первого дня компании и тандем-полётов на параплане.
+                </p>
+                <div class="expedition-tags">
+                  <span class="expedition-tag">Нальчик · 512 м</span>
+                  <span class="expedition-tag">Церик-Кёль · 809 м</span>
+                  <span class="expedition-tag">Чегем · 1 550 м</span>
+                </div>
+              </article>
+
+              <article class="expedition-step" data-belt-index="1">
+                <span class="expedition-belt">Пояс 02 · 1 650 — 2 200 м</span>
+                <h2 class="expedition-title">Средневековая Балкария и «Русские Гималаи»</h2>
+                <p class="expedition-desc">
+                  Черекская теснина со старой колёсной дорогой над пропастью, родовые башни Верхней Балкарии, уединённое Суканское ущелье и грандиозная ледяная Безенгийская стена.
+                </p>
+                <div class="expedition-tags">
+                  <span class="expedition-tag">Верхняя Балкария · 1 650 м</span>
+                  <span class="expedition-tag">Сукан · 2 162 м</span>
+                  <span class="expedition-tag">Безенги · 2 200 м</span>
+                </div>
+              </article>
+
+              <article class="expedition-step" data-belt-index="2">
+                <span class="expedition-belt">Пояс 03 · 2 592 — 2 980 м</span>
+                <h2 class="expedition-title">Альпийские плато над морем облаков</h2>
+                <p class="expedition-desc">
+                  Внедорожная заброска на плато Канжол, рассветные скалы Бермамыта и северное урочище Джилы-Су с 40-метровым водопадом Султан и тёплыми нарзанными ваннами.
+                </p>
+                <div class="expedition-tags">
+                  <span class="expedition-tag">Бермамыт · 2 592 м</span>
+                  <span class="expedition-tag">Джилы-Су · 2 800 м</span>
+                  <span class="expedition-tag">Плато Канжол · 2 980 м</span>
+                </div>
+              </article>
+
+              <article class="expedition-step" data-belt-index="3">
+                <span class="expedition-belt">Пояс 04 · 3 847 — 5 642 м</span>
+                <h2 class="expedition-title">Сердце Приэльбрусья и вечные ледники</h2>
+                <p class="expedition-desc">
+                  Кульминация путешествия: подъём по канатным дорогам от Поляны Азау до станции Гарабаши (3 847 м), ратраки к Приюту 11 и панорама всего Главного Кавказского хребта.
+                </p>
+                <div class="expedition-tags">
+                  <span class="expedition-tag">Азау · 2 350 м</span>
+                  <span class="expedition-tag">Гарабаши · 3 847 м</span>
+                  <span class="expedition-tag">Эльбрус · 5 642 м</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="expedition-nav-dots" id="expedition-dots" aria-label="Выбор высотного пояса">
+              <button class="expedition-dot-btn is-active" type="button" data-step="0">512 м</button>
+              <button class="expedition-dot-btn" type="button" data-step="1">2 200 м</button>
+              <button class="expedition-dot-btn" type="button" data-step="2">2 980 м</button>
+              <button class="expedition-dot-btn" type="button" data-step="3">5 642 м</button>
+            </div>
+          </div>
+
+          <div class="expedition-viewport border-beam">
+            <div class="expedition-media-frame">
+              <img class="expedition-slide-img is-active" data-slide="0" src="assets/figma/gallery-7.png" alt="Чегемское ущелье и полёты на параплане" width="1600" height="900">
+              <img class="expedition-slide-img" data-slide="1" src="assets/figma/gallery-4.png" alt="Рассвет над Безенгийской стеной" width="1200" height="784">
+              <img class="expedition-slide-img" data-slide="2" src="assets/figma/route-bermamyt.png" alt="Скалы Два Монаха на плато Бермамыт" width="1200" height="764">
+              <img class="expedition-slide-img" data-slide="3" src="assets/figma/route-elbrus.png" alt="Закат над двуглавым Эльбрусом" width="1200" height="675">
+            </div>
+
+            <div class="expedition-hud">
+              <svg class="expedition-profile-svg" viewBox="0 0 600 84" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="profile-grad" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffd000" />
+                    <stop offset="100%" stop-color="#ff8000" />
+                  </linearGradient>
+                </defs>
+                <!-- Базовая серая кривая рельефа КБР -->
+                <path
+                  d="M10 72 L95 62 L175 49 L265 44 L345 31 L445 24 L535 12 L590 8"
+                  stroke="rgba(255,255,255,0.16)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Скролл-отрисовываемый профиль -->
+                <path
+                  id="elevation-progress-path"
+                  d="M10 72 L95 62 L175 49 L265 44 L345 31 L445 24 L535 12 L590 8"
+                  stroke="url(#profile-grad)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="10" cy="72" r="4" fill="#ffd000" />
+                <circle cx="175" cy="49" r="4" fill="#ffa800" />
+                <circle cx="345" cy="31" r="4" fill="#ff9000" />
+                <circle cx="590" cy="8" r="5" fill="#ff8000" />
+              </svg>
+
+              <div class="expedition-metrics">
+                <div>
+                  <span class="expedition-metric-label">Высота</span>
+                  <strong class="expedition-metric-val" id="hud-alt">512 — 1 550 м</strong>
+                </div>
+                <div>
+                  <span class="expedition-metric-label">Из Нальчика</span>
+                  <strong class="expedition-metric-val" id="hud-dist">0 — 78 км</strong>
+                </div>
+                <div>
+                  <span class="expedition-metric-label">Оценка t° летом</span>
+                  <strong class="expedition-metric-val" id="hud-temp">+18° … +24°C</strong>
+                </div>
+                <div>
+                  <span class="expedition-metric-label">Транспорт</span>
+                  <strong class="expedition-metric-val" id="hud-car">Минивэн / Джип</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 5: Полный каталог маршрутов по КБР (#routes) -->
+    <section class="section-dark" id="routes" aria-labelledby="routes-heading">
+      <div class="container">
+        <div class="routes-header">
+          <div>
+            <h2 class="routes-title blur-reveal" id="routes-heading">Открой Кавказ<br>по-новому!</h2>
+            <p class="routes-subtitle">Создай свой собственный маршрут, с любыми пожеланиями — нажмите на любую локацию КБР, чтобы открыть паспорт маршрута</p>
+          </div>
+          <p class="routes-aside-badge">ТАКОГО НЕ НАЙТИ В ПУТЕВОДИТЕЛЕ</p>
+        </div>
+
+        <div class="routes-filters" role="tablist" aria-label="Фильтр маршрутов по Кабардино-Балкарии">
+          <button class="filter-pill is-active" type="button" data-filter="all">Все локации КБР (11)</button>
+          <button class="filter-pill" type="button" data-filter="jeep">Джип-туры 4×4</button>
+          <button class="filter-pill" type="button" data-filter="elbrus">Панорамы Эльбруса</button>
+          <button class="filter-pill" type="button" data-filter="water">Озёра и водопады</button>
+          <button class="filter-pill" type="button" data-filter="history">История и башни</button>
+          <button class="filter-pill" type="button" data-filter="extreme">Экстрим и полёты</button>
+        </div>
+
+        <div class="routes-grid" id="routes-grid">
+          <!-- Карточки 11 маршрутов КБР + 12-я карточка «СВОЙ МАРШРУТ» рендерятся из js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 6: Bento-панель инструментов туриста по КБР (#tools) -->
+    <section class="section-dark" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="tools-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Умный планировщик поездки в КБР</span>
+            <h2 class="tools-title blur-reveal" id="tools-heading">Инструменты для вашей экспедиции</h2>
+          </div>
+          <p class="tools-lead">
+            Рассчитайте логистику по ущельям из Нальчика, проверьте перепад температур по высоте, соберите бюджет корпоративного кортежа и проверьте погранпропуска за минуту.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Инструмент 1: Интерактивный SVG-радар ущелий КБР -->
+          <article class="bento-card bento-span-7 border-beam spotlight-card">
+            <div class="bento-head">
+              <div>
+                <span class="eyebrow">01 · Логистика из столицы КБР</span>
+                <h3 class="bento-title">Интерактивный радар ущелий из Нальчика</h3>
+              </div>
+              <span class="bento-badge">5 главных направлений</span>
+            </div>
+
+            <div class="radar-gorge-pills" id="radar-pills">
+              <!-- Заполняется js/tools.js -->
+            </div>
+
+            <div class="radar-layout">
+              <div class="radar-map-wrap">
+                <svg class="radar-svg" viewBox="0 0 460 280" fill="none" aria-label="Схема ущелий Кабардино-Балкарии из Нальчика">
+                  <!-- Контурные кольца дистанции -->
+                  <circle cx="330" cy="115" r="58" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+                  <circle cx="330" cy="115" r="118" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                  <circle cx="330" cy="115" r="185" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+
+                  <!-- Лучи маршрутов от Нальчика (330,115) -->
+                  <path id="radar-line-zolka" class="radar-route-line" d="M330 115 Q 230 62 118 48" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                  <path id="radar-line-baksan" class="radar-route-line" d="M330 115 Q 200 108 72 136" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                  <path id="radar-line-chegem" class="radar-route-line" d="M330 115 Q 250 155 170 182" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                  <path id="radar-line-bezengi" class="radar-route-line" d="M330 115 Q 285 182 238 228" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                  <path id="radar-line-cherek" class="radar-route-line" d="M330 115 Q 345 180 340 236" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+
+                  <!-- Старт: Нальчик -->
+                  <g>
+                    <circle cx="330" cy="115" r="10" fill="rgba(255, 208, 0, 0.25)" />
+                    <circle cx="330" cy="115" r="5" fill="#ffd000" />
+                    <text x="344" y="112" fill="#ffd000" font-size="12" font-family="Montserrat, sans-serif" font-weight="700">Нальчик</text>
+                    <text x="344" y="126" fill="rgba(255,255,255,0.55)" font-size="10" font-family="Inter, sans-serif">512 м · Старт</text>
+                  </g>
+
+                  <!-- Пины ущелий -->
+                  <g class="radar-node is-active" data-gorge="zolka" tabindex="0" role="button" aria-label="Зольское направление: Канжол, Бермамыт и Джилы-Су">
+                    <circle cx="118" cy="48" r="14" fill="rgba(255,128,0,0.2)" />
+                    <circle class="radar-pin-core" cx="118" cy="48" r="6" fill="#ff8000" />
+                    <text x="16" y="42" fill="#ffffff" font-size="11" font-family="Montserrat, sans-serif" font-weight="600">Канжол / Джилы-Су</text>
+                    <text x="16" y="56" fill="rgba(255,255,255,0.55)" font-size="10">2 800–2 980 м</text>
+                  </g>
+
+                  <g class="radar-node" data-gorge="baksan" tabindex="0" role="button" aria-label="Баксанское ущелье: Приэльбрусье, Адыр-Су">
+                    <circle cx="72" cy="136" r="14" fill="rgba(255,255,255,0.08)" />
+                    <circle class="radar-pin-core" cx="72" cy="136" r="6" fill="#ffffff" />
+                    <text x="16" y="162" fill="#ffffff" font-size="11" font-family="Montserrat, sans-serif" font-weight="600">Приэльбрусье</text>
+                    <text x="16" y="176" fill="rgba(255,255,255,0.55)" font-size="10">до 5 642 м</text>
+                  </g>
+
+                  <g class="radar-node" data-gorge="chegem" tabindex="0" role="button" aria-label="Чегемское ущелье: водопады, парадром и Эльтюбю">
+                    <circle cx="170" cy="182" r="14" fill="rgba(255,255,255,0.08)" />
+                    <circle class="radar-pin-core" cx="170" cy="182" r="6" fill="#ffffff" />
+                    <text x="115" y="208" fill="#ffffff" font-size="11" font-family="Montserrat, sans-serif" font-weight="600">Чегем</text>
+                  </g>
+
+                  <g class="radar-node" data-gorge="bezengi" tabindex="0" role="button" aria-label="Безенгийское ущелье: Безенгийская стена">
+                    <circle cx="238" cy="228" r="14" fill="rgba(255,255,255,0.08)" />
+                    <circle class="radar-pin-core" cx="238" cy="228" r="6" fill="#ffffff" />
+                    <text x="195" y="254" fill="#ffffff" font-size="11" font-family="Montserrat, sans-serif" font-weight="600">Безенги</text>
+                  </g>
+
+                  <g class="radar-node" data-gorge="cherek" tabindex="0" role="button" aria-label="Черекское ущелье: Голубые озёра, Верхняя Балкария, Сукан">
+                    <circle cx="340" cy="236" r="14" fill="rgba(255,255,255,0.08)" />
+                    <circle class="radar-pin-core" cx="340" cy="236" r="6" fill="#ffffff" />
+                    <text x="356" y="240" fill="#ffffff" font-size="11" font-family="Montserrat, sans-serif" font-weight="600">Черек / Балкария</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="radar-info-panel" id="radar-info-panel">
+                <!-- Заполняется js/tools.js -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Инструмент 2: Высотный метео-компас КБР -->
+          <article class="bento-card bento-span-5 spotlight-card">
+            <div class="bento-head">
+              <div>
+                <span class="eyebrow">02 · Высотный климат</span>
+                <h3 class="bento-title">Погода: Нальчик vs Горы</h3>
+              </div>
+              <span class="bento-badge">Градиент -6.5°/км</span>
+            </div>
+
+            <div class="weather-seasons" id="weather-seasons" role="group" aria-label="Выбор сезона">
+              <button class="tool-chip" type="button" data-season="spring">Весна</button>
+              <button class="tool-chip is-active" type="button" data-season="summer">Лето</button>
+              <button class="tool-chip" type="button" data-season="autumn">Осень</button>
+              <button class="tool-chip" type="button" data-season="winter">Зима</button>
+            </div>
+
+            <div class="weather-altitudes" id="weather-altitudes" role="group" aria-label="Выбор высоты">
+              <button class="tool-chip" type="button" data-alt="1650">1 650 м · Балкария</button>
+              <button class="tool-chip is-active" type="button" data-alt="2200">2 200 м · Безенги</button>
+              <button class="tool-chip" type="button" data-alt="2980">2 980 м · Канжол</button>
+              <button class="tool-chip" type="button" data-alt="3847">3 847 м · Гарабаши</button>
+            </div>
+
+            <div class="weather-compare" id="weather-compare">
+              <!-- Заполняется js/tools.js -->
+            </div>
+
+            <div class="weather-advice" id="weather-advice">
+              <!-- Заполняется js/tools.js -->
+            </div>
+          </article>
+
+          <!-- Инструмент 3: Калькулятор корпоративного тура и автопарка -->
+          <article class="bento-card bento-span-6 spotlight-card">
+            <div class="bento-head">
+              <div>
+                <span class="eyebrow">03 · Бюджет и автопарк</span>
+                <h3 class="bento-title">Калькулятор тура для компании</h3>
+              </div>
+              <span class="bento-badge" id="calc-fleet-badge">2× Внедорожник 4×4</span>
+            </div>
+
+            <div class="calc-sliders">
+              <div class="range-field">
+                <label for="calc-people">Участники: <strong id="calc-people-val">10 чел.</strong></label>
+                <input class="range-input" id="calc-people" type="range" min="4" max="40" step="1" value="10">
+              </div>
+              <div class="range-field">
+                <label for="calc-days">Длительность: <strong id="calc-days-val">2 дн.</strong></label>
+                <input class="range-input" id="calc-days" type="range" min="1" max="7" step="1" value="2">
+              </div>
+            </div>
+
+            <div class="calc-tiers" id="calc-tiers" role="group" aria-label="Формат комфорта и транспорта">
+              <button class="tool-chip" type="button" data-tier="classic">Комфорт (Минивэн)</button>
+              <button class="tool-chip is-active" type="button" data-tier="jeep">Экспедиция 4×4 (Джипы)</button>
+              <button class="tool-chip" type="button" data-tier="vip">VIP All-Inclusive</button>
+            </div>
+
+            <div class="calc-addons" id="calc-addons" aria-label="Опции программы">
+              <button class="calc-addon-btn is-active" type="button" data-addon="picnic">Горный пикник и хычины</button>
+              <button class="calc-addon-btn is-active" type="button" data-addon="guide">Гид-краевед КБР</button>
+              <button class="calc-addon-btn" type="button" data-addon="photo">FPV-дрон и съёмка</button>
+              <button class="calc-addon-btn" type="button" data-addon="extreme">Параплан / Квадроциклы</button>
+            </div>
+
+            <div class="calc-result-bar">
+              <div>
+                <span class="eyebrow">Ориентир бюджета</span>
+                <div class="calc-price-big" id="calc-total-price">146 000 ₽</div>
+                <span class="stat-label" id="calc-per-person">~14 600 ₽ на человека · включая трансфер из Нальчика</span>
+              </div>
+              <button class="btn-shimmer" id="calc-apply-btn" type="button">Перенести в заявку →</button>
+            </div>
+          </article>
+
+          <!-- Инструмент 4: Экспресс-компас маршрута за 15 секунд -->
+          <article class="bento-card bento-span-6 spotlight-card">
+            <div class="bento-head">
+              <div>
+                <span class="eyebrow">04 · Подбор за 15 секунд</span>
+                <h3 class="bento-title">Компас маршрута по вайбу</h3>
+              </div>
+              <span class="bento-badge">Топ-2 совпадения</span>
+            </div>
+
+            <div class="vibe-group">
+              <span class="vibe-label">Кто едет?</span>
+              <div class="vibe-pills" data-vibe-key="group">
+                <button class="tool-chip is-active" type="button" data-vibe-val="team">Команда / Корпоратив</button>
+                <button class="tool-chip" type="button" data-vibe-val="friends">Друзья</button>
+                <button class="tool-chip" type="button" data-vibe-val="family">Семья с детьми</button>
+              </div>
+            </div>
+
+            <div class="vibe-group">
+              <span class="vibe-label">Темп поездки</span>
+              <div class="vibe-pills" data-vibe-key="pace">
+                <button class="tool-chip" type="button" data-vibe-val="relax">Виды прямо с авто</button>
+                <button class="tool-chip is-active" type="button" data-vibe-val="trek">Лёгкий треккинг</button>
+                <button class="tool-chip" type="button" data-vibe-val="drive">Драйв и экстрим</button>
+              </div>
+            </div>
+
+            <div class="vibe-group">
+              <span class="vibe-label">Главный кадр</span>
+              <div class="vibe-pills" data-vibe-key="view">
+                <button class="tool-chip is-active" type="button" data-vibe-val="elbrus">Эльбрус и плато</button>
+                <button class="tool-chip" type="button" data-vibe-val="lakes">Озёра и башни</button>
+                <button class="tool-chip" type="button" data-vibe-val="glaciers">Ледники и ущелья</button>
+              </div>
+            </div>
+
+            <div class="vibe-matches" id="vibe-matches">
+              <!-- Заполняется js/tools.js -->
+            </div>
+          </article>
+
+          <!-- Инструмент 5: Умный чек-лист в горы КБР и погранпропуска -->
+          <article class="bento-card bento-span-12 spotlight-card">
+            <div class="checklist-top">
+              <div>
+                <span class="eyebrow">05 · Подготовка и погранрежим</span>
+                <h3 class="bento-title">Умный чек-лист в горы КБР (сохраняется автоматически)</h3>
+              </div>
+
+              <div class="checklist-progress-wrap">
+                <div class="checklist-bar" aria-hidden="true">
+                  <div class="checklist-bar-fill" id="checklist-bar-fill"></div>
+                </div>
+                <strong id="checklist-percent">0%</strong>
+                <button class="tool-chip" id="copy-checklist-btn" type="button">Скопировать список</button>
+              </div>
+            </div>
+
+            <div class="vibe-pills" id="checklist-modes" role="group" aria-label="Режим сборов в горы КБР">
+              <button class="tool-chip is-active" type="button" data-mode="day">1 день на авто</button>
+              <button class="tool-chip" type="button" data-mode="high">Высокогорье 2500+ м</button>
+              <button class="tool-chip" type="button" data-mode="border">Погранзона (Безенги / Адыр-Су)</button>
+              <button class="tool-chip" type="button" data-mode="winter">Зима и ледники</button>
+            </div>
+
+            <div class="checklist-items" id="checklist-items">
+              <!-- Заполняется js/tools.js -->
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кнопка-переход «Поехали?» (132:471) -->
+    <div class="go-cta-section">
+      <a class="go-cta-btn magnetic-btn" href="#configurator">
+        <span>Поехали?</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <!-- Секция 7: Белый 5-шаговый Конструктор Тура (Component 17 из Figma) -->
+    <section class="section-white" id="configurator" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="quiz-wrapper" id="quiz-wrapper">
+          <!-- Декоративные фоны шагов из Figma -->
+          <div class="quiz-bg-layer" aria-hidden="true">
+            <img class="quiz-bg-photo" id="quiz-bg-photo" src="assets/figma/quiz-bg-2.png" alt="" hidden>
+            <div class="quiz-bg-scrim" id="quiz-bg-scrim" hidden></div>
+          </div>
+
+          <header class="quiz-header">
+            <div>
+              <h2 class="quiz-title" id="quiz-heading">Выберите Республику</h2>
+              <p class="quiz-subtitle" id="quiz-subtitle">Шаг 1 из 5 — выберите регион Кавказа и желаемый маршрут</p>
+            </div>
+
+            <div class="quiz-stepper" id="quiz-stepper" aria-label="Шаги конструктора тура">
+              <button class="quiz-step-dot is-active" type="button" data-goto-step="1" aria-label="Шаг 1">1</button>
+              <button class="quiz-step-dot" type="button" data-goto-step="2" aria-label="Шаг 2">2</button>
+              <button class="quiz-step-dot" type="button" data-goto-step="3" aria-label="Шаг 3">3</button>
+              <button class="quiz-step-dot" type="button" data-goto-step="4" aria-label="Шаг 4">4</button>
+              <button class="quiz-step-dot" type="button" data-goto-step="5" aria-label="Шаг 5">5</button>
+            </div>
+          </header>
+
+          <div class="quiz-body">
+            <!-- Шаг 1: Выбор республики + маршрута КБР -->
+            <div class="quiz-panel is-active" data-quiz-step="1">
+              <div class="quiz-republics">
+                <button class="republic-card is-selected" type="button" data-republic="Кабардино-Балкария">
+                  <div class="republic-media">
+                    <img class="rep-photo" src="assets/figma/rep-kbr.png" alt="Горы и пастбища Кабардино-Балкарии" width="1080" height="1080" loading="lazy">
+                    <img class="republic-star" src="assets/figma/quiz-star.svg" alt="Хит продаж" width="34" height="34">
+                  </div>
+                  <div class="republic-name-row">
+                    <span class="quiz-bullet-dot"></span>
+                    <span>Кабардино-Балкария</span>
+                  </div>
+                </button>
+
+                <button class="republic-card" type="button" data-republic="Карачаево-Черкесия">
+                  <div class="republic-media">
+                    <img class="rep-photo" src="assets/figma/rep-kchr.png" alt="Горная река в Карачаево-Черкесии" width="2048" height="1536" loading="lazy">
+                  </div>
+                  <div class="republic-name-row">
+                    <span class="quiz-bullet-dot"></span>
+                    <span>Карачаево-Черкесия</span>
+                  </div>
+                </button>
+
+                <button class="republic-card" type="button" data-republic="Северная Осетия">
+                  <div class="republic-media">
+                    <img class="rep-photo" src="assets/figma/rep-ossetia.png" alt="Древние каменные башни Северной Осетии" width="1500" height="1001" loading="lazy">
+                  </div>
+                  <div class="republic-name-row">
+                    <span class="quiz-bullet-dot"></span>
+                    <span>Северная Осетия</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="quiz-kbr-select-row">
+                <label for="quiz-route-select"><strong>Конкретный маршрут (необязательно):</strong></label>
+                <select class="quiz-select" id="quiz-route-select">
+                  <option value="Любой топовый маршрут по КБР">Подберите лучший вариант под даты</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Шаг 2: Количество человек -->
+            <div class="quiz-panel" data-quiz-step="2">
+              <div class="quiz-options-col" role="group" aria-label="Количество человек">
+                <button class="quiz-pill-btn" type="button" data-people="До 6 человек">
+                  <span>До 6 человек</span>
+                  <span class="quiz-pill-hint">комфорт / джип</span>
+                </button>
+                <button class="quiz-pill-btn is-selected" type="button" data-people="7 - 10 человек">
+                  <span>7 - 10 человек</span>
+                  <span class="quiz-pill-hint">минивен или 2 джипа</span>
+                </button>
+                <button class="quiz-pill-btn" type="button" data-people="10 - 15 человек">
+                  <span>10 - 15 человек</span>
+                  <span class="quiz-pill-hint">микроавтобус + заброска</span>
+                </button>
+                <button class="quiz-pill-btn" type="button" data-people="15+ человек">
+                  <span>15+ человек</span>
+                  <span class="quiz-pill-hint">корпоратив / автобус</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Шаг 3: На сколько дней -->
+            <div class="quiz-panel" data-quiz-step="3">
+              <div class="quiz-options-col" role="group" aria-label="Длительность тура">
+                <button class="quiz-pill-btn" type="button" data-days="1 день">
+                  <span>1 день</span>
+                  <span class="quiz-pill-hint">короткий тур</span>
+                </button>
+                <button class="quiz-pill-btn is-selected" type="button" data-days="2 — 3 дня">
+                  <span>2 — 3 дня</span>
+                  <span class="quiz-pill-hint">уикенд в горах</span>
+                </button>
+                <button class="quiz-pill-btn" type="button" data-days="4 и больше дней">
+                  <span>4 или больше...</span>
+                  <span class="quiz-pill-hint">затяжной тур</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Шаг 4: Дополнительные удобства -->
+            <div class="quiz-panel" data-quiz-step="4">
+              <div class="quiz-addons-grid">
+                <div class="quiz-options-col">
+                  <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Ужин под звёздным небом">Ужин под звёздным небом</button>
+                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Конная прогулка">Конная прогулка</button>
+                  <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Дегустация национальной кухни">Дегустация национальной кухни</button>
+                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Полёты на планере / параплане">Полёты на планере / параплане</button>
+                </div>
+                <div class="quiz-options-col">
+                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Тематические развлечения">Тематические развлечения</button>
+                  <textarea class="quiz-textarea" id="quiz-notes" placeholder="Дополнительные пожелания: даты выезда, трансфер из аэропорта Минеральные Воды / Нальчик, празднование события..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Шаг 5: Контакты и подтверждение -->
+            <div class="quiz-panel" data-quiz-step="5">
+              <div class="quiz-step5-layout">
+                <div class="quiz-summary-card">
+                  <strong>Параметры вашего тура:</strong>
+                  <ul class="quiz-summary-list" id="quiz-summary-list">
+                    <!-- Заполняется js/main.js -->
+                  </ul>
+                </div>
+
+                <form class="quiz-form-col" id="quiz-lead-form" novalidate>
+                  <p class="quiz-watermark-phone" aria-hidden="true">+7 (967) 416-66-67</p>
+
+                  <div class="quiz-input-group">
+                    <label for="lead-name">Имя</label>
+                    <input class="quiz-input" id="lead-name" name="name" type="text" placeholder="Иванов Иван" required autocomplete="name">
+                  </div>
+
+                  <div class="quiz-input-group">
+                    <label for="lead-phone">Номер телефона</label>
+                    <input class="quiz-input" id="lead-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                  </div>
+
+                  <div id="quiz-form-feedback" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="quiz-footer-nav">
+              <button class="quiz-btn-back" id="quiz-prev-btn" type="button" hidden>← Назад</button>
+              <button class="quiz-btn-next" id="quiz-next-btn" type="button">Далее →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 8: Слайдер отзывов (#reviews, Frame 95) -->
+    <section class="section-dark" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="reviews-header">
+          <h2 class="reviews-title blur-reveal" id="reviews-heading">Отзывы</h2>
+          <div class="reviews-controls">
+            <button class="review-arrow-btn" id="review-prev" type="button" aria-label="Предыдущий отзыв">←</button>
+            <button class="review-arrow-btn" id="review-next" type="button" aria-label="Следующий отзыв">→</button>
+          </div>
+        </div>
+
+        <div class="reviews-viewport">
+          <div class="reviews-track" id="reviews-track">
+            <!-- Слайды рендерятся из js/data.js -->
+          </div>
+        </div>
+
+        <div class="reviews-dots" id="reviews-dots" aria-label="Навигация по слайдам отзывов">
+          <!-- Индикаторы рендерятся из js/main.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Секция 9: Контакты, Герб КБР и Бесконечная фотолента (Group 54) -->
+  <footer class="section-dark contacts-section" id="contacts">
+    <div class="container">
+      <div class="contacts-block">
+        <h2 class="contacts-title">Контакты</h2>
+        <p class="contacts-item">360001, Кабардино-Балкарская Республика, г. Нальчик</p>
+        <a class="contacts-item" href="mailto:likeservice000@yandex.ru">likeservice000@yandex.ru</a>
+        <a class="contacts-item" href="tel:+79674166667">+7 (967) 416-66-67</a>
+
+        <img class="footer-logo" src="assets/figma/logo-footer.svg" alt="Like Service" width="194" height="60" loading="lazy">
+
+        <p class="trademark-note">
+          Товарный знак зарегистрирован на имя Кукулиева Э. С.,<br>
+          360004, Кабардино-Балкарская Республика, г. Нальчик.
+        </p>
+
+        <img class="kbr-arms" src="assets/figma/kbr-coat-of-arms.png" alt="Герб Кабардино-Балкарской Республики" width="133" height="163" loading="lazy">
+
+        <p class="legal-entity">
+          ООО "СМАЙЛ"<br>
+          ИНН: 0710006529, ОГРН: 1160726056171
+        </p>
+      </div>
+    </div>
+
+    <div class="marquee-showcase" aria-label="Фотогалерея Кабардино-Балкарии">
+      <div class="marquee-arc-wrap">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Живая галерея ущелий КБР</span>
+        <button class="marquee-toggle" id="marquee-toggle" type="button">Пауза ленты</button>
+      </div>
+
+      <div class="marquee-viewport">
+        <div class="marquee-fade-left" aria-hidden="true"></div>
+        <div class="marquee-fade-right" aria-hidden="true"></div>
+        <div class="marquee-track" id="marquee-track">
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-1.png" alt="Долина реки в ущелье Адыр-Су" width="1280" height="614" loading="lazy">
+            <figcaption class="marquee-caption">Ущелье Адыр-Су · 2 400 м</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-2.png" alt="Высокогорное бирюзовое озеро в Безенги" width="1200" height="760" loading="lazy">
+            <figcaption class="marquee-caption">Бирюзовые озёра · 2 750 м</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-3.png" alt="Черекская теснина в Кабардино-Балкарии" width="800" height="600" loading="lazy">
+            <figcaption class="marquee-caption">Черекская теснина · 1 350 м</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-4.png" alt="Рассвет над Безенгийской стеной" width="1200" height="784" loading="lazy">
+            <figcaption class="marquee-caption">Безенгийская стена · 2 200 м</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-5.png" alt="Карстовые озёра Шадхурей в КБР" width="1200" height="806" loading="lazy">
+            <figcaption class="marquee-caption">Озёра Шадхурей · 1 100 м</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-6.png" alt="Замок Шато Эркен на фоне Эльбруса" width="900" height="600" loading="lazy">
+            <figcaption class="marquee-caption">Шато Эркен и Эльбрус</figcaption>
+          </figure>
+          <figure class="marquee-card">
+            <img src="assets/figma/gallery-7.png" alt="Полёты на параплане в Чегеме" width="1600" height="900" loading="lazy">
+            <figcaption class="marquee-caption">Парадром Чегем · 1 550 м</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Нативный модальный диалог «Паспорт маршрута» (Modern Web Guidance) -->
+  <dialog class="route-modal" id="route-modal" closedby="any" aria-labelledby="route-modal-title">
+    <div class="modal-hero-media">
+      <img id="route-modal-img" src="assets/figma/gallery-4.png" alt="">
+      <div class="modal-hero-scrim" aria-hidden="true"></div>
+      <button class="modal-close-btn" id="route-modal-close" type="button" aria-label="Закрыть окно">✕</button>
+    </div>
+    <div class="modal-content">
+      <div>
+        <span class="eyebrow" id="route-modal-district">Черекский район · КБР</span>
+        <h1 class="modal-title" id="route-modal-title">БЕЗЕНГИ</h1>
+      </div>
+
+      <div class="modal-badges" id="route-modal-badges"></div>
+
+      <p class="expedition-desc" id="route-modal-desc"></p>
+
+      <div class="modal-grid">
+        <div class="modal-box">
+          <h2>Тайминг маршрута</h2>
+          <ol class="modal-timeline" id="route-modal-timeline"></ol>
+        </div>
+        <div class="modal-box">
+          <h2>Важная памятка и профиль</h2>
+          <p id="route-modal-memo" style="margin:0 0 12px;font-size:0.9rem;color:rgba(255,255,255,0.85);"></p>
+          <svg id="route-modal-svg" viewBox="0 0 320 72" width="100%" height="72" fill="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <button class="btn-shimmer" id="route-modal-book" type="button">Забронировать этот маршрут для компании</button>
+    </div>
+  </dialog>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Локальные скрипты (без сборщика) -->
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

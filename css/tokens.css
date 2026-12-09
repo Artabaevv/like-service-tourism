@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Like Service Туризм — Дизайн-система и токены (из макета Figma 79:8210)
+   ========================================================================== */
+
+:root {
+  /* Цветовая палитра */
+  --bg-black: #000000;
+  --bg-surface: #111114;
+  --bg-surface-2: #1b1b20;
+  --bg-surface-elevated: #222228;
+  --bg-review: #2f2f2f;
+  --bg-white: #ffffff;
+  --bg-quiz-pill: #f2f2f2;
+
+  /* Фирменные акценты */
+  --accent: #ff8000;
+  --accent-hover: #ff9429;
+  --accent-soft: rgba(255, 128, 0, 0.16);
+  --accent-glow: rgba(255, 128, 0, 0.35);
+  --accent-gold: #ffd000;
+  --sky-aurora: rgba(56, 189, 248, 0.08);
+
+  /* Текст */
+  --text-white: #ffffff;
+  --text-primary: #f5f5f7;
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --text-dim: rgba(255, 255, 255, 0.42);
+  --text-dark: #111114;
+  --text-dark-muted: rgba(17, 17, 20, 0.56);
+
+  /* Границы и стекло */
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glass-strong: rgba(255, 255, 255, 0.22);
+  --border-dark: rgba(17, 17, 20, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(20, 20, 24, 0.72);
+
+  /* Типографика (Montserrat как эквивалент Mont + Inter) */
+  --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+
+  /* Радиусы из Figma */
+  --radius-pillar: 45px;
+  --radius-card: 35px;
+  --radius-bento: 28px;
+  --radius-review: 20px;
+  --radius-quiz: 15px;
+  --radius-pill: 100px;
+
+  /* Тени */
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48);
+  --shadow-glow-white: 0 0 42px rgba(255, 255, 255, 0.22);
+  --shadow-quiz-btn: 2px 4px 12px rgba(0, 0, 0, 0.16);
+  --shadow-quiz-inset: inset 2px 2px 8px rgba(0, 0, 0, 0.18);
+
+  /* Размеры контейнера и отступы */
+  --container-max: 1572px;
+  --gutter: clamp(16px, 4.5vw, 80px);
+  --header-h: 76px;
+
+  /* Переходы */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
