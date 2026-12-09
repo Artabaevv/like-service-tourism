@@ -436,22 +436,203 @@
       </div>
     </section>
 
-    <!-- Секция 6: Bento-панель инструментов туриста по КБР (#tools) -->
+    <!-- Секция 6: Единый фирменный блок — Конструктор тура + Инструменты экспедиции (#tools / #configurator) -->
     <section class="section-dark" id="tools" aria-labelledby="tools-heading">
       <div class="container">
-        <div class="tools-header">
+        <div class="tools-header" id="configurator">
           <div>
-            <span class="eyebrow"><span class="eyebrow-dot"></span> Умный планировщик поездки в КБР</span>
-            <h2 class="tools-title blur-reveal" id="tools-heading">Инструменты для вашей экспедиции</h2>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Единый центр планирования Like Service</span>
+            <h2 class="tools-title blur-reveal" id="tools-heading">Соберите тур и рассчитайте экспедицию</h2>
           </div>
           <p class="tools-lead">
-            Рассчитайте логистику по ущельям из Нальчика, проверьте перепад температур по высоте, соберите бюджет корпоративного кортежа и проверьте погранпропуска за минуту.
+            Конструктор маршрута, радар ущелий из Нальчика, расчёт бюджета, метео-компас высот и чек-лист — всё в одном фирменном окне.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <!-- Инструмент 1: Интерактивный SVG-радар ущелий КБР -->
-          <article class="bento-card bento-span-7 border-beam spotlight-card">
+        <div class="planner-hub border-beam" id="planner-hub">
+          <div class="planner-tabs-wrap" id="planner-tabs" role="tablist" aria-label="Инструменты планирования поездки">
+            <button class="planner-tab is-active" type="button" role="tab" aria-selected="true" data-planner-tab="quiz">
+              <span>Собрать тур</span>
+              <span class="planner-tab-badge">5 шагов</span>
+            </button>
+            <button class="planner-tab" type="button" role="tab" aria-selected="false" data-planner-tab="radar">
+              <span>Радар ущелий</span>
+            </button>
+            <button class="planner-tab" type="button" role="tab" aria-selected="false" data-planner-tab="calc">
+              <span>Калькулятор бюджета</span>
+            </button>
+            <button class="planner-tab" type="button" role="tab" aria-selected="false" data-planner-tab="weather">
+              <span>Погода по высотам</span>
+            </button>
+            <button class="planner-tab" type="button" role="tab" aria-selected="false" data-planner-tab="vibe">
+              <span>Подбор по вайбу</span>
+            </button>
+            <button class="planner-tab" type="button" role="tab" aria-selected="false" data-planner-tab="checklist">
+              <span>Чек-лист в горы</span>
+            </button>
+          </div>
+
+          <!-- Вкладка 1: Белый 5-шаговый Конструктор Тура (Выберите Республику) -->
+          <div class="planner-panel is-active" data-planner-panel="quiz">
+            <div class="quiz-wrapper" id="quiz-wrapper">
+              <!-- Декоративные фоны шагов из Figma -->
+              <div class="quiz-bg-layer" aria-hidden="true">
+                <img class="quiz-bg-photo" id="quiz-bg-photo" src="assets/figma/quiz-bg-2.png" alt="" hidden>
+                <div class="quiz-bg-scrim" id="quiz-bg-scrim" hidden></div>
+              </div>
+
+              <header class="quiz-header">
+                <div>
+                  <h3 class="quiz-title" id="quiz-heading">Выберите Республику</h3>
+                  <p class="quiz-subtitle" id="quiz-subtitle">Шаг 1 из 5 — выберите регион Кавказа и желаемый маршрут</p>
+                </div>
+
+                <div class="quiz-stepper" id="quiz-stepper" aria-label="Шаги конструктора тура">
+                  <button class="quiz-step-dot is-active" type="button" data-goto-step="1" aria-label="Шаг 1">1</button>
+                  <button class="quiz-step-dot" type="button" data-goto-step="2" aria-label="Шаг 2">2</button>
+                  <button class="quiz-step-dot" type="button" data-goto-step="3" aria-label="Шаг 3">3</button>
+                  <button class="quiz-step-dot" type="button" data-goto-step="4" aria-label="Шаг 4">4</button>
+                  <button class="quiz-step-dot" type="button" data-goto-step="5" aria-label="Шаг 5">5</button>
+                </div>
+              </header>
+
+              <div class="quiz-body">
+                <!-- Шаг 1: Выбор республики + маршрута КБР -->
+                <div class="quiz-panel is-active" data-quiz-step="1">
+                  <div class="quiz-republics">
+                    <button class="republic-card is-selected" type="button" data-republic="Кабардино-Балкария">
+                      <div class="republic-media">
+                        <img class="rep-photo" src="assets/figma/rep-kbr.png" alt="Горы и пастбища Кабардино-Балкарии" width="1080" height="1080" loading="lazy">
+                        <img class="republic-star" src="assets/figma/quiz-star.svg" alt="Хит продаж" width="34" height="34">
+                      </div>
+                      <div class="republic-name-row">
+                        <span class="quiz-bullet-dot"></span>
+                        <span>Кабардино-Балкария</span>
+                      </div>
+                    </button>
+
+                    <button class="republic-card" type="button" data-republic="Карачаево-Черкесия">
+                      <div class="republic-media">
+                        <img class="rep-photo" src="assets/figma/rep-kchr.png" alt="Горная река в Карачаево-Черкесии" width="2048" height="1536" loading="lazy">
+                      </div>
+                      <div class="republic-name-row">
+                        <span class="quiz-bullet-dot"></span>
+                        <span>Карачаево-Черкесия</span>
+                      </div>
+                    </button>
+
+                    <button class="republic-card" type="button" data-republic="Северная Осетия">
+                      <div class="republic-media">
+                        <img class="rep-photo" src="assets/figma/rep-ossetia.png" alt="Древние каменные башни Северной Осетии" width="1500" height="1001" loading="lazy">
+                      </div>
+                      <div class="republic-name-row">
+                        <span class="quiz-bullet-dot"></span>
+                        <span>Северная Осетия</span>
+                      </div>
+                    </button>
+                  </div>
+
+                  <div class="quiz-kbr-select-row">
+                    <label for="quiz-route-select"><strong>Конкретный маршрут (необязательно):</strong></label>
+                    <select class="quiz-select" id="quiz-route-select">
+                      <option value="Любой топовый маршрут по КБР">Подберите лучший вариант под даты</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Шаг 2: Количество человек -->
+                <div class="quiz-panel" data-quiz-step="2">
+                  <div class="quiz-options-col" role="group" aria-label="Количество человек">
+                    <button class="quiz-pill-btn" type="button" data-people="До 6 человек">
+                      <span>До 6 человек</span>
+                      <span class="quiz-pill-hint">комфорт / джип</span>
+                    </button>
+                    <button class="quiz-pill-btn is-selected" type="button" data-people="7 - 10 человек">
+                      <span>7 - 10 человек</span>
+                      <span class="quiz-pill-hint">минивен или 2 джипа</span>
+                    </button>
+                    <button class="quiz-pill-btn" type="button" data-people="10 - 15 человек">
+                      <span>10 - 15 человек</span>
+                      <span class="quiz-pill-hint">микроавтобус + заброска</span>
+                    </button>
+                    <button class="quiz-pill-btn" type="button" data-people="15+ человек">
+                      <span>15+ человек</span>
+                      <span class="quiz-pill-hint">корпоратив / автобус</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Шаг 3: На сколько дней -->
+                <div class="quiz-panel" data-quiz-step="3">
+                  <div class="quiz-options-col" role="group" aria-label="Длительность тура">
+                    <button class="quiz-pill-btn" type="button" data-days="1 день">
+                      <span>1 день</span>
+                      <span class="quiz-pill-hint">короткий тур</span>
+                    </button>
+                    <button class="quiz-pill-btn is-selected" type="button" data-days="2 — 3 дня">
+                      <span>2 — 3 дня</span>
+                      <span class="quiz-pill-hint">уикенд в горах</span>
+                    </button>
+                    <button class="quiz-pill-btn" type="button" data-days="4 и больше дней">
+                      <span>4 или больше...</span>
+                      <span class="quiz-pill-hint">затяжной тур</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Шаг 4: Дополнительные удобства -->
+                <div class="quiz-panel" data-quiz-step="4">
+                  <div class="quiz-addons-grid">
+                    <div class="quiz-options-col">
+                      <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Ужин под звёздным небом">Ужин под звёздным небом</button>
+                      <button class="quiz-pill-btn" type="button" data-quiz-addon="Конная прогулка">Конная прогулка</button>
+                      <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Дегустация национальной кухни">Дегустация национальной кухни</button>
+                      <button class="quiz-pill-btn" type="button" data-quiz-addon="Полёты на планере / параплане">Полёты на планере / параплане</button>
+                    </div>
+                    <div class="quiz-options-col">
+                      <button class="quiz-pill-btn" type="button" data-quiz-addon="Тематические развлечения">Тематические развлечения</button>
+                      <textarea class="quiz-textarea" id="quiz-notes" placeholder="Дополнительные пожелания: даты выезда, трансфер из аэропорта Минеральные Воды / Нальчик, празднование события..."></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Шаг 5: Контакты и подтверждение -->
+                <div class="quiz-panel" data-quiz-step="5">
+                  <div class="quiz-step5-layout">
+                    <div class="quiz-summary-card">
+                      <strong>Параметры вашего тура:</strong>
+                      <ul class="quiz-summary-list" id="quiz-summary-list"></ul>
+                    </div>
+
+                    <form class="quiz-form-col" id="quiz-lead-form" novalidate>
+                      <p class="quiz-watermark-phone" aria-hidden="true">+7 (967) 416-66-67</p>
+
+                      <div class="quiz-input-group">
+                        <label for="lead-name">Имя</label>
+                        <input class="quiz-input" id="lead-name" name="name" type="text" placeholder="Иванов Иван" required autocomplete="name">
+                      </div>
+
+                      <div class="quiz-input-group">
+                        <label for="lead-phone">Номер телефона</label>
+                        <input class="quiz-input" id="lead-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                      </div>
+
+                      <div id="quiz-form-feedback" aria-live="polite"></div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="quiz-footer-nav">
+                  <button class="quiz-btn-back" id="quiz-prev-btn" type="button" hidden>← Назад</button>
+                  <button class="quiz-btn-next" id="quiz-next-btn" type="button">Далее →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка 2: Интерактивный SVG-радар ущелий КБР -->
+          <div class="planner-panel" data-planner-panel="radar">
+            <article class="bento-card spotlight-card">
             <div class="bento-head">
               <div>
                 <span class="eyebrow">01 · Логистика из столицы КБР</span>
@@ -526,10 +707,12 @@
                 <!-- Заполняется js/tools.js -->
               </div>
             </div>
-          </article>
+            </article>
+          </div>
 
-          <!-- Инструмент 2: Высотный метео-компас КБР -->
-          <article class="bento-card bento-span-5 spotlight-card">
+          <!-- Вкладка 4: Высотный метео-компас КБР -->
+          <div class="planner-panel" data-planner-panel="weather">
+            <article class="bento-card spotlight-card">
             <div class="bento-head">
               <div>
                 <span class="eyebrow">02 · Высотный климат</span>
@@ -559,10 +742,12 @@
             <div class="weather-advice" id="weather-advice">
               <!-- Заполняется js/tools.js -->
             </div>
-          </article>
+            </article>
+          </div>
 
-          <!-- Инструмент 3: Калькулятор корпоративного тура и автопарка -->
-          <article class="bento-card bento-span-6 spotlight-card">
+          <!-- Вкладка 3: Калькулятор корпоративного тура и автопарка -->
+          <div class="planner-panel" data-planner-panel="calc">
+            <article class="bento-card spotlight-card">
             <div class="bento-head">
               <div>
                 <span class="eyebrow">03 · Бюджет и автопарк</span>
@@ -603,10 +788,12 @@
               </div>
               <button class="btn-shimmer" id="calc-apply-btn" type="button">Перенести в заявку →</button>
             </div>
-          </article>
+            </article>
+          </div>
 
-          <!-- Инструмент 4: Экспресс-компас маршрута за 15 секунд -->
-          <article class="bento-card bento-span-6 spotlight-card">
+          <!-- Вкладка 5: Экспресс-компас маршрута за 15 секунд -->
+          <div class="planner-panel" data-planner-panel="vibe">
+            <article class="bento-card spotlight-card">
             <div class="bento-head">
               <div>
                 <span class="eyebrow">04 · Подбор за 15 секунд</span>
@@ -645,10 +832,12 @@
             <div class="vibe-matches" id="vibe-matches">
               <!-- Заполняется js/tools.js -->
             </div>
-          </article>
+            </article>
+          </div>
 
-          <!-- Инструмент 5: Умный чек-лист в горы КБР и погранпропуска -->
-          <article class="bento-card bento-span-12 spotlight-card">
+          <!-- Вкладка 6: Умный чек-лист в горы КБР и погранпропуска -->
+          <div class="planner-panel" data-planner-panel="checklist">
+            <article class="bento-card spotlight-card">
             <div class="checklist-top">
               <div>
                 <span class="eyebrow">05 · Подготовка и погранрежим</span>
@@ -674,176 +863,7 @@
             <div class="checklist-items" id="checklist-items">
               <!-- Заполняется js/tools.js -->
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Кнопка-переход «Поехали?» (132:471) -->
-    <div class="go-cta-section">
-      <a class="go-cta-btn magnetic-btn" href="#configurator">
-        <span>Поехали?</span>
-        <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-
-    <!-- Секция 7: Белый 5-шаговый Конструктор Тура (Component 17 из Figma) -->
-    <section class="section-white" id="configurator" aria-labelledby="quiz-heading">
-      <div class="container">
-        <div class="quiz-wrapper" id="quiz-wrapper">
-          <!-- Декоративные фоны шагов из Figma -->
-          <div class="quiz-bg-layer" aria-hidden="true">
-            <img class="quiz-bg-photo" id="quiz-bg-photo" src="assets/figma/quiz-bg-2.png" alt="" hidden>
-            <div class="quiz-bg-scrim" id="quiz-bg-scrim" hidden></div>
-          </div>
-
-          <header class="quiz-header">
-            <div>
-              <h2 class="quiz-title" id="quiz-heading">Выберите Республику</h2>
-              <p class="quiz-subtitle" id="quiz-subtitle">Шаг 1 из 5 — выберите регион Кавказа и желаемый маршрут</p>
-            </div>
-
-            <div class="quiz-stepper" id="quiz-stepper" aria-label="Шаги конструктора тура">
-              <button class="quiz-step-dot is-active" type="button" data-goto-step="1" aria-label="Шаг 1">1</button>
-              <button class="quiz-step-dot" type="button" data-goto-step="2" aria-label="Шаг 2">2</button>
-              <button class="quiz-step-dot" type="button" data-goto-step="3" aria-label="Шаг 3">3</button>
-              <button class="quiz-step-dot" type="button" data-goto-step="4" aria-label="Шаг 4">4</button>
-              <button class="quiz-step-dot" type="button" data-goto-step="5" aria-label="Шаг 5">5</button>
-            </div>
-          </header>
-
-          <div class="quiz-body">
-            <!-- Шаг 1: Выбор республики + маршрута КБР -->
-            <div class="quiz-panel is-active" data-quiz-step="1">
-              <div class="quiz-republics">
-                <button class="republic-card is-selected" type="button" data-republic="Кабардино-Балкария">
-                  <div class="republic-media">
-                    <img class="rep-photo" src="assets/figma/rep-kbr.png" alt="Горы и пастбища Кабардино-Балкарии" width="1080" height="1080" loading="lazy">
-                    <img class="republic-star" src="assets/figma/quiz-star.svg" alt="Хит продаж" width="34" height="34">
-                  </div>
-                  <div class="republic-name-row">
-                    <span class="quiz-bullet-dot"></span>
-                    <span>Кабардино-Балкария</span>
-                  </div>
-                </button>
-
-                <button class="republic-card" type="button" data-republic="Карачаево-Черкесия">
-                  <div class="republic-media">
-                    <img class="rep-photo" src="assets/figma/rep-kchr.png" alt="Горная река в Карачаево-Черкесии" width="2048" height="1536" loading="lazy">
-                  </div>
-                  <div class="republic-name-row">
-                    <span class="quiz-bullet-dot"></span>
-                    <span>Карачаево-Черкесия</span>
-                  </div>
-                </button>
-
-                <button class="republic-card" type="button" data-republic="Северная Осетия">
-                  <div class="republic-media">
-                    <img class="rep-photo" src="assets/figma/rep-ossetia.png" alt="Древние каменные башни Северной Осетии" width="1500" height="1001" loading="lazy">
-                  </div>
-                  <div class="republic-name-row">
-                    <span class="quiz-bullet-dot"></span>
-                    <span>Северная Осетия</span>
-                  </div>
-                </button>
-              </div>
-
-              <div class="quiz-kbr-select-row">
-                <label for="quiz-route-select"><strong>Конкретный маршрут (необязательно):</strong></label>
-                <select class="quiz-select" id="quiz-route-select">
-                  <option value="Любой топовый маршрут по КБР">Подберите лучший вариант под даты</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Шаг 2: Количество человек -->
-            <div class="quiz-panel" data-quiz-step="2">
-              <div class="quiz-options-col" role="group" aria-label="Количество человек">
-                <button class="quiz-pill-btn" type="button" data-people="До 6 человек">
-                  <span>До 6 человек</span>
-                  <span class="quiz-pill-hint">комфорт / джип</span>
-                </button>
-                <button class="quiz-pill-btn is-selected" type="button" data-people="7 - 10 человек">
-                  <span>7 - 10 человек</span>
-                  <span class="quiz-pill-hint">минивен или 2 джипа</span>
-                </button>
-                <button class="quiz-pill-btn" type="button" data-people="10 - 15 человек">
-                  <span>10 - 15 человек</span>
-                  <span class="quiz-pill-hint">микроавтобус + заброска</span>
-                </button>
-                <button class="quiz-pill-btn" type="button" data-people="15+ человек">
-                  <span>15+ человек</span>
-                  <span class="quiz-pill-hint">корпоратив / автобус</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Шаг 3: На сколько дней -->
-            <div class="quiz-panel" data-quiz-step="3">
-              <div class="quiz-options-col" role="group" aria-label="Длительность тура">
-                <button class="quiz-pill-btn" type="button" data-days="1 день">
-                  <span>1 день</span>
-                  <span class="quiz-pill-hint">короткий тур</span>
-                </button>
-                <button class="quiz-pill-btn is-selected" type="button" data-days="2 — 3 дня">
-                  <span>2 — 3 дня</span>
-                  <span class="quiz-pill-hint">уикенд в горах</span>
-                </button>
-                <button class="quiz-pill-btn" type="button" data-days="4 и больше дней">
-                  <span>4 или больше...</span>
-                  <span class="quiz-pill-hint">затяжной тур</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Шаг 4: Дополнительные удобства -->
-            <div class="quiz-panel" data-quiz-step="4">
-              <div class="quiz-addons-grid">
-                <div class="quiz-options-col">
-                  <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Ужин под звёздным небом">Ужин под звёздным небом</button>
-                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Конная прогулка">Конная прогулка</button>
-                  <button class="quiz-pill-btn is-selected" type="button" data-quiz-addon="Дегустация национальной кухни">Дегустация национальной кухни</button>
-                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Полёты на планере / параплане">Полёты на планере / параплане</button>
-                </div>
-                <div class="quiz-options-col">
-                  <button class="quiz-pill-btn" type="button" data-quiz-addon="Тематические развлечения">Тематические развлечения</button>
-                  <textarea class="quiz-textarea" id="quiz-notes" placeholder="Дополнительные пожелания: даты выезда, трансфер из аэропорта Минеральные Воды / Нальчик, празднование события..."></textarea>
-                </div>
-              </div>
-            </div>
-
-            <!-- Шаг 5: Контакты и подтверждение -->
-            <div class="quiz-panel" data-quiz-step="5">
-              <div class="quiz-step5-layout">
-                <div class="quiz-summary-card">
-                  <strong>Параметры вашего тура:</strong>
-                  <ul class="quiz-summary-list" id="quiz-summary-list">
-                    <!-- Заполняется js/main.js -->
-                  </ul>
-                </div>
-
-                <form class="quiz-form-col" id="quiz-lead-form" novalidate>
-                  <p class="quiz-watermark-phone" aria-hidden="true">+7 (967) 416-66-67</p>
-
-                  <div class="quiz-input-group">
-                    <label for="lead-name">Имя</label>
-                    <input class="quiz-input" id="lead-name" name="name" type="text" placeholder="Иванов Иван" required autocomplete="name">
-                  </div>
-
-                  <div class="quiz-input-group">
-                    <label for="lead-phone">Номер телефона</label>
-                    <input class="quiz-input" id="lead-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
-                  </div>
-
-                  <div id="quiz-form-feedback" aria-live="polite"></div>
-                </form>
-              </div>
-            </div>
-
-            <div class="quiz-footer-nav">
-              <button class="quiz-btn-back" id="quiz-prev-btn" type="button" hidden>← Назад</button>
-              <button class="quiz-btn-next" id="quiz-next-btn" type="button">Далее →</button>
-            </div>
+            </article>
           </div>
         </div>
       </div>
@@ -944,8 +964,12 @@
   <!-- Нативный модальный диалог «Паспорт маршрута» (Modern Web Guidance) -->
   <dialog class="route-modal" id="route-modal" closedby="any" aria-labelledby="route-modal-title">
     <div class="modal-hero-media">
-      <img id="route-modal-img" src="assets/figma/gallery-4.png" alt="">
+      <div class="modal-gallery-track" id="route-modal-gallery" aria-label="Фотолента локации — листайте пальцами"></div>
       <div class="modal-hero-scrim" aria-hidden="true"></div>
+      <span class="modal-gallery-counter" id="route-modal-counter">1 / 3</span>
+      <button class="modal-gallery-nav modal-gallery-nav--prev" id="route-modal-prev" type="button" aria-label="Предыдущее фото">←</button>
+      <button class="modal-gallery-nav modal-gallery-nav--next" id="route-modal-next" type="button" aria-label="Следующее фото">→</button>
+      <div class="modal-gallery-dots" id="route-modal-dots" aria-label="Индикатор фотографий"></div>
       <button class="modal-close-btn" id="route-modal-close" type="button" aria-label="Закрыть окно">✕</button>
     </div>
     <div class="modal-content">

@@ -42,6 +42,12 @@ window.LS_DATA = {
       categories: ["jeep", "glaciers", "water"],
       vibe: { group: ["team", "friends"], pace: ["trek", "drive"], view: "glaciers" },
       image: "assets/figma/gallery-4.png",
+      gallery: [
+        { src: "assets/figma/gallery-4.png", caption: "Безенгийская стена на рассвете" },
+        { src: "assets/figma/gallery-2.png", caption: "Высокогорное бирюзовое озеро" },
+        { src: "assets/figma/gallery-3.png", caption: "Горная дорога через ущелье" },
+        { src: "assets/figma/pillar-transfer.png", caption: "Трансфер 4×4 к альплагерю" }
+      ],
       summary: "«Русские Гималаи» Кавказа: 5-тысячная ледяная Безенгийская стена и тропа к языку ледника Мижирги.",
       transport: "Подготовленный внедорожник 4×4 (грунтовый горный серпантин)",
       borderPermit: "Требуется паспорт РФ для погранпоста (для иностранцев — заблаговременный пропуск ФСБ)",
@@ -65,6 +71,11 @@ window.LS_DATA = {
       categories: ["jeep", "elbrus"],
       vibe: { group: ["team", "friends"], pace: ["relax", "drive"], view: "elbrus" },
       image: "assets/figma/route-elbrus.png",
+      gallery: [
+        { src: "assets/figma/route-elbrus.png", caption: "Двуглавый Эльбрус с плато Канжол" },
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Альпийская дорога к вершине" },
+        { src: "assets/figma/banner-elbrus.png", caption: "Снежные пики в лучах солнца" }
+      ],
       summary: "Самая близкая к Эльбрусу смотровая площадка без единого провода — облака буквально под ногами.",
       transport: "Только полноприводные внедорожники 4×4 с опытным горным водителем",
       borderPermit: "Свободный въезд по паспорту РФ (погранпропуск не нужен)",
@@ -87,7 +98,13 @@ window.LS_DATA = {
       duration: "1–2 дня",
       categories: ["jeep", "elbrus", "water"],
       vibe: { group: ["team", "family", "friends"], pace: ["relax", "trek"], view: "elbrus" },
-      image: "assets/figma/route-narzan.png",
+      image: "assets/figma/route-dzhily-su.jpg",
+      gallery: [
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Дорога в Джилы-Су с видом на Эльбрус" },
+        { src: "assets/figma/route-narzan.png", caption: "Минеральные источники и долина" },
+        { src: "assets/figma/route-elbrus.png", caption: "Северный склон Эльбруса на закате" },
+        { src: "assets/figma/quiz-bg-3.png", caption: "Лагерь и панорамы высокогорья" }
+      ],
       summary: "Знаменитый серпантин, водопад Султан (40 м), Каменные Грибы и живые нарзанные источники у подножия Эльбруса.",
       transport: "Минивэн 4×4 или кортеж кроссоверов / джипов по горному асфальту",
       borderPermit: "Свободный въезд, экосбор нацпарка «Приэльбрусье» включён в сопровождение",
@@ -111,6 +128,11 @@ window.LS_DATA = {
       categories: ["jeep", "history"],
       vibe: { group: ["friends", "team"], pace: ["trek", "relax"], view: "lakes" },
       image: "assets/figma/route-gorge.png",
+      gallery: [
+        { src: "assets/figma/route-gorge.png", caption: "Суканское ущелье и горная река" },
+        { src: "assets/figma/gallery-1.png", caption: "Альпийская долина и табуны лошадей" },
+        { src: "assets/figma/gallery-3.png", caption: "Скальные ворота Черекского района" }
+      ],
       summary: "Уединённая долина в стороне от массовых потоков: древние руины, сосновый лес и тишина перевала.",
       transport: "Внедорожник 4×4 (горная грунтовая дорога от Верхней Балкарии)",
       borderPermit: "Рекомендуется паспорт РФ; пропуск обычно не требуется",
@@ -134,6 +156,11 @@ window.LS_DATA = {
       categories: ["water", "history"],
       vibe: { group: ["family", "team"], pace: ["relax", "trek"], view: "lakes" },
       image: "assets/figma/gallery-3.png",
+      gallery: [
+        { src: "assets/figma/gallery-3.png", caption: "Черекская теснина и старая дорога" },
+        { src: "assets/figma/gallery-5.png", caption: "Карстовое бирюзовое озеро" },
+        { src: "assets/figma/route-narzan.png", caption: "Каменные башни и горная река" }
+      ],
       summary: "Бездонное бирюзовое озеро Церик-Кёль, Черекская теснина, башня Абай-Кала и руины аула Кюнлюм.",
       transport: "Комфортный легковой транспорт, минивэн или туристический автобус",
       borderPermit: "Свободный въезд для всех категорий гостей",
@@ -157,6 +184,11 @@ window.LS_DATA = {
       categories: ["water", "extreme", "history"],
       vibe: { group: ["team", "friends"], pace: ["drive", "trek"], view: "glaciers" },
       image: "assets/figma/gallery-7.png",
+      gallery: [
+        { src: "assets/figma/gallery-7.png", caption: "Полёты на параплане в Чегемском ущелье" },
+        { src: "assets/figma/pillar-active.png", caption: "Парадром Флайчегем над горами" },
+        { src: "assets/figma/gallery-3.png", caption: "Живописные скалы ущелья" }
+      ],
       summary: "Хрустальные Чегемские водопады, тандем-полёты на параплане на парадроме Флайчегем и каменный некрополь Эльтюбю.",
       transport: "Минивэн до водопадов + джип/кроссовер до парадрома и Эльтюбю",
       borderPermit: "Свободный въезд (для полёта на параплане важна лётная погода)",
@@ -180,6 +212,11 @@ window.LS_DATA = {
       categories: ["elbrus", "extreme", "jeep"],
       vibe: { group: ["team", "family", "friends"], pace: ["relax", "drive"], view: "elbrus" },
       image: "assets/figma/route-elbrus.png",
+      gallery: [
+        { src: "assets/figma/route-elbrus.png", caption: "Двуглавый Эльбрус с плато Канжол" },
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Альпийская дорога к вершине" },
+        { src: "assets/figma/banner-elbrus.png", caption: "Снежные пики в лучах солнца" }
+      ],
       summary: "Баксанское ущелье, Поляна Нарзанов, кресельный подъём на Чегет и гондольная канатка до ледников Гарабаши (3 847 м).",
       transport: "Любой класс транспорта: от бизнес-седана и Sprinter VIP до автобуса",
       borderPermit: "Свободный въезд; на высоте 3 847 м необходима тёплая куртка и солнцезащитные очки",
@@ -203,6 +240,11 @@ window.LS_DATA = {
       categories: ["water", "jeep"],
       vibe: { group: ["family", "team"], pace: ["relax"], view: "lakes" },
       image: "assets/figma/gallery-5.png",
+      gallery: [
+        { src: "assets/figma/gallery-5.png", caption: "Озёра Шадхурей в зелёных холмах" },
+        { src: "assets/figma/route-narzan.png", caption: "Долина Нарзанов и источники" },
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Вид на Эльбрус по пути к озёрам" }
+      ],
       summary: "Мистические карстовые озёра Шадхурей (локация фильма «Земля Санникова») и более 15 источников природного нарзана.",
       transport: "Кроссовер или комфортный микроавтобус",
       borderPermit: "Свободный въезд, подходит для гостей любого возраста",
@@ -226,6 +268,11 @@ window.LS_DATA = {
       categories: ["history", "water"],
       vibe: { group: ["family", "team"], pace: ["relax"], view: "lakes" },
       image: "assets/figma/route-nalchik.png",
+      gallery: [
+        { src: "assets/figma/route-nalchik.png", caption: "Ресторан «Сосруко» и панорама Нальчика" },
+        { src: "assets/figma/gallery-6.png", caption: "Замок Шато Эркен на фоне Эльбруса" },
+        { src: "assets/figma/pillar-culture.png", caption: "Кавказская кухня и гостеприимство" }
+      ],
       summary: "Атажукинский сад, канатка через озеро к ресторану «Сосруко», замок на воде Шато Эркен и горячие термы Гедуко.",
       transport: "Бизнес-седан, минивэн или экскурсионный автобус",
       borderPermit: "Городская и курортная зона, пропуск не нужен",
@@ -248,6 +295,11 @@ window.LS_DATA = {
       categories: ["jeep", "glaciers", "extreme"],
       vibe: { group: ["friends", "team"], pace: ["trek"], view: "glaciers" },
       image: "assets/figma/gallery-1.png",
+      gallery: [
+        { src: "assets/figma/gallery-1.png", caption: "Долина Адыр-Су и река у подножия ледников" },
+        { src: "assets/figma/route-gorge.png", caption: "Сосновые леса и скальные массивы" },
+        { src: "assets/figma/gallery-2.png", caption: "Горные озёра высокогорья" }
+      ],
       summary: "Уникальный автомобильный подъёмник в отвесной скале, вековой сосновый бор и священная «Мать-Гора» Уллу-Тау.",
       transport: "Джипы 4×4 (поднимаются на автолифте прямо в ущелье)",
       borderPermit: "Обязателен оригинал паспорта РФ (для граждан других стран пропуск оформляется заранее)",
@@ -270,6 +322,11 @@ window.LS_DATA = {
       categories: ["jeep", "elbrus"],
       vibe: { group: ["friends", "team"], pace: ["relax", "drive"], view: "elbrus" },
       image: "assets/figma/route-bermamyt.png",
+      gallery: [
+        { src: "assets/figma/route-bermamyt.png", caption: "Скалы «Два Монаха» на рассвете" },
+        { src: "assets/figma/route-elbrus.png", caption: "Золотой Эльбрус с плато Бермамыт" },
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Горная дорога через пастбища" }
+      ],
       summary: "Огненные скалы «Два Монаха», отвесный амфитеатр над облаками и лучший в стране рассвет с видом на двуглавый Эльбрус.",
       transport: "Полноприводный внедорожник 4×4",
       borderPermit: "Пропуск не требуется; выезд ночью или под закат с тёплым пледом и термосом",
@@ -399,6 +456,12 @@ window.LS_DATA = {
       author: "Алексей и команда IT-отдела, г. Санкт-Петербург",
       text: "Ездили корпоративом 14 человек: Безенги, Верхняя Балкария и пикник с хычинами на перевале. Организация трансфера на 4×4 и подбор гидов — уровень выше ожиданий.",
       image: "assets/figma/gallery-4.png",
+      gallery: [
+        { src: "assets/figma/gallery-4.png", caption: "Безенгийская стена на рассвете" },
+        { src: "assets/figma/gallery-2.png", caption: "Высокогорное бирюзовое озеро" },
+        { src: "assets/figma/gallery-3.png", caption: "Горная дорога через ущелье" },
+        { src: "assets/figma/pillar-transfer.png", caption: "Трансфер 4×4 к альплагерю" }
+      ],
       alt: "Команда на фоне Безенгийской стены на рассвете"
     },
     {
@@ -406,6 +469,11 @@ window.LS_DATA = {
       author: "Марина, г. Краснодар",
       text: "Рассвет на плато Канжол и водопады Джилы-Су перевернули представление об отдыхе в России. Дорога продумана до мелочей, а Эльбрус был виден как на ладони.",
       image: "assets/figma/route-elbrus.png",
+      gallery: [
+        { src: "assets/figma/route-elbrus.png", caption: "Двуглавый Эльбрус с плато Канжол" },
+        { src: "assets/figma/route-dzhily-su.jpg", caption: "Альпийская дорога к вершине" },
+        { src: "assets/figma/banner-elbrus.png", caption: "Снежные пики в лучах солнца" }
+      ],
       alt: "Розовый закат над вершинами Эльбруса"
     },
     {
@@ -413,6 +481,11 @@ window.LS_DATA = {
       author: "Тимур, г. Казань",
       text: "Полетали на парапланах в Чегемском ущелье, заехали на Голубые озёра и закончили день в термах. Удобно, что всё собрали под нашу компанию под ключ.",
       image: "assets/figma/gallery-7.png",
+      gallery: [
+        { src: "assets/figma/gallery-7.png", caption: "Полёты на параплане в Чегемском ущелье" },
+        { src: "assets/figma/pillar-active.png", caption: "Парадром Флайчегем над горами" },
+        { src: "assets/figma/gallery-3.png", caption: "Живописные скалы ущелья" }
+      ],
       alt: "Полёты на параплане в Чегемском ущелье"
     }
   ]

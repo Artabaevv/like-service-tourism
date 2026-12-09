@@ -157,7 +157,11 @@
   function initRouteModal(data) {
     const dialog = document.getElementById("route-modal");
     const closeBtn = document.getElementById("route-modal-close");
-    const imgEl = document.getElementById("route-modal-img");
+    const galleryEl = document.getElementById("route-modal-gallery");
+    const counterEl = document.getElementById("route-modal-counter");
+    const dotsEl = document.getElementById("route-modal-dots");
+    const prevPhotoBtn = document.getElementById("route-modal-prev");
+    const nextPhotoBtn = document.getElementById("route-modal-next");
     const districtEl = document.getElementById("route-modal-district");
     const titleEl = document.getElementById("route-modal-title");
     const badgesEl = document.getElementById("route-modal-badges");
@@ -170,6 +174,45 @@
     if (!dialog) return;
 
     let currentRoute = null;
+    let currentSlideIdx = 0;
+    let totalSlides = 1;
+
+    function updateGalleryIndicators(idx) {
+      currentSlideIdx = Math.max(0, Math.min(totalSlides - 1, idx));
+      if (counterEl) counterEl.textContent = `${currentSlideIdx + 1} / ${totalSlides}`;
+      if (dotsEl) {
+        dotsEl.querySelectorAll(".modal-gallery-dot").forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === currentSlideIdx);
+        });
+      }
+    }
+
+    function scrollGalleryTo(idx) {
+      if (!galleryEl) return;
+      const safeIdx = (idx + totalSlides) % totalSlides;
+      galleryEl.scrollTo({ left: safeIdx * galleryEl.clientWidth, behavior: "smooth" });
+      updateGalleryIndicators(safeIdx);
+    }
+
+    if (galleryEl) {
+      let scrollTick = null;
+      galleryEl.addEventListener("scroll", () => {
+        clearTimeout(scrollTick);
+        scrollTick = setTimeout(() => {
+          if (!galleryEl.clientWidth) return;
+          const idx = Math.round(galleryEl.scrollLeft / galleryEl.clientWidth);
+          updateGalleryIndicators(idx);
+        }, 40);
+      }, { passive: true });
+    }
+
+    prevPhotoBtn?.addEventListener("click", () => scrollGalleryTo(currentSlideIdx - 1));
+    nextPhotoBtn?.addEventListener("click", () => scrollGalleryTo(currentSlideIdx + 1));
+
+    dotsEl?.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-modal-slide]");
+      if (dot) scrollGalleryTo(Number(dot.dataset.modalSlide));
+    });
 
     function buildMiniElevationSvg(points) {
       if (!svgEl || !points || !points.length) return;
@@ -192,8 +235,38 @@
       if (!route) return;
       currentRoute = route;
 
-      imgEl.src = route.image;
-      imgEl.alt = route.name;
+      const photos = route.gallery && route.gallery.length
+        ? route.gallery
+        : [{ src: route.image, caption: route.name }];
+
+      totalSlides = photos.length;
+      currentSlideIdx = 0;
+
+      if (galleryEl) {
+        galleryEl.innerHTML = photos
+          .map(
+            (p) => `
+            <div class="modal-gallery-slide">
+              <img src="${p.src}" alt="${p.caption || route.name}">
+              <span class="modal-gallery-caption">${p.caption || route.name}</span>
+            </div>
+          `
+          )
+          .join("");
+        galleryEl.scrollLeft = 0;
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = photos
+          .map(
+            (_, i) =>
+              `<button class="modal-gallery-dot ${i === 0 ? "is-active" : ""}" type="button" data-modal-slide="${i}" aria-label="Фото ${i + 1}"></button>`
+          )
+          .join("");
+      }
+
+      updateGalleryIndicators(0);
+
       districtEl.textContent = `${route.district} · Кабардино-Балкария`;
       titleEl.textContent = `${route.name} (${route.altitude})`;
       badgesEl.innerHTML = `
@@ -245,6 +318,7 @@
           window.syncQuizSummary?.();
         }
         dialog.close();
+        window.activatePlannerTab?.("quiz");
         scrollToTarget("#configurator");
         showToast("Маршрут добавлен в конструктор заявки");
       });
@@ -549,6 +623,7 @@
       document.querySelectorAll("[data-days]").forEach((b) => b.classList.toggle("is-selected", b.dataset.days === quizState.days));
 
       goToStep(5);
+      window.activatePlannerTab?.("quiz");
       scrollToTarget("#configurator");
       showToast("Параметры из калькулятора перенесены в заявку");
     };
@@ -628,10 +703,44 @@
     });
   }
 
+  /* 6.5. Переключение вкладок единого блока планирования */
+  function initPlannerTabs() {
+    const tabsWrap = document.getElementById("planner-tabs");
+    const panels = document.querySelectorAll(".planner-panel[data-planner-panel]");
+    if (!tabsWrap || !panels.length) return;
+
+    function activateTab(tabId) {
+      tabsWrap.querySelectorAll("[data-planner-tab]").forEach((btn) => {
+        const isActive = btn.dataset.plannerTab === tabId;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle("is-active", panel.dataset.plannerPanel === tabId);
+      });
+      if (window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
+    }
+
+    window.activatePlannerTab = activateTab;
+
+    tabsWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-planner-tab]");
+      if (btn) activateTab(btn.dataset.plannerTab);
+    });
+
+    // Клик по ссылкам #configurator всегда открывает вкладку «Собрать тур»
+    document.querySelectorAll('a[href="#configurator"]').forEach((link) => {
+      link.addEventListener("click", () => activateTab("quiz"));
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const data = window.LS_DATA;
     if (!data) return;
     initNavigation();
+    initPlannerTabs();
     initRoutesCatalog(data);
     initRouteModal(data);
     initQuizConfigurator();
