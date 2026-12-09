@@ -440,10 +440,14 @@
     }
 
     if (leadForm) {
-      leadForm.addEventListener("submit", (e) => {
+      const TG_BOT_TOKEN = "9223974204:AAHsWxcth4kN4T1Nxq7n8szx5UW7prHKv4U";
+      const TG_CHAT_ID = "771651510";
+
+      leadForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = nameInput ? nameInput.value.trim() : "";
-        const digits = (phoneInput ? phoneInput.value : "").replace(/\D/g, "");
+        const phoneFormatted = phoneInput ? phoneInput.value.trim() : "";
+        const digits = phoneFormatted.replace(/\D/g, "");
 
         if (name.length < 2) {
           if (feedbackEl) {
@@ -460,18 +464,70 @@
           return;
         }
 
-        if (feedbackEl) {
-          feedbackEl.innerHTML = `
-            <div class="quiz-success-box">
-              <strong style="font-family:var(--font-display);font-size:1.15rem;color:#111114;">Заявка сформирована (демо-режим)!</strong>
-              <p style="margin:0;font-size:0.92rem;color:#3a3a42;">
-                Спасибо, <strong>${name}</strong>! Мы получили запрос по направлению <strong>${quizState.republic}</strong> (${quizState.route}, ${quizState.people}, ${quizState.days}).
-                Для срочной связи с менеджером в Нальчике звоните: <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
-              </p>
-            </div>
-          `;
+        const addonsText = quizState.addons.size
+          ? Array.from(quizState.addons).join(", ")
+          : "Базовая программа";
+
+        const message = [
+          "🏔 Новая заявка — Like Service Туризм",
+          `👤 Имя: ${name}`,
+          `📞 Телефон: ${phoneFormatted}`,
+          `📍 Республика: ${quizState.republic}`,
+          `🗺 Маршрут: ${quizState.route}`,
+          `👥 Компания: ${quizState.people}`,
+          `📅 Длительность: ${quizState.days}`,
+          `✨ Опции: ${addonsText}`,
+          quizState.budgetNote ? `💰 Калькулятор: ${quizState.budgetNote}` : "",
+          quizState.notes ? `💬 Пожелания: ${quizState.notes}` : ""
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        if (nextBtn) {
+          nextBtn.disabled = true;
+          nextBtn.textContent = "Отправляем...";
         }
-        showToast("Заявка готова! Проверьте блок подтверждения");
+
+        try {
+          const resp = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message })
+          });
+
+          if (!resp.ok) {
+            throw new Error(`Telegram API HTTP ${resp.status}`);
+          }
+
+          if (feedbackEl) {
+            feedbackEl.innerHTML = `
+              <div class="quiz-success-box">
+                <strong style="font-family:var(--font-display);font-size:1.15rem;color:#111114;">Заявка успешно отправлена!</strong>
+                <p style="margin:0;font-size:0.92rem;color:#3a3a42;">
+                  Спасибо, <strong>${name}</strong>! Мы получили ваш запрос по направлению <strong>${quizState.republic}</strong> (${quizState.route}, ${quizState.people}, ${quizState.days}) и скоро свяжемся с вами.
+                  Для срочной связи в Нальчике: <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
+                </p>
+              </div>
+            `;
+          }
+          showToast("Заявка отправлена в Telegram!");
+        } catch (err) {
+          console.error("Ошибка отправки в Telegram:", err);
+          if (feedbackEl) {
+            feedbackEl.innerHTML = `
+              <p style="color:#d93025;font-weight:600;margin:0;">
+                Не удалось отправить заявку автоматически. Пожалуйста, позвоните нам напрямую:
+                <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
+              </p>
+            `;
+          }
+          showToast("Ошибка отправки — попробуйте ещё раз");
+        } finally {
+          if (nextBtn) {
+            nextBtn.disabled = false;
+            nextBtn.textContent = "Отправить";
+          }
+        }
       });
     }
 
