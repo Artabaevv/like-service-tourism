@@ -1855,15 +1855,15 @@
   box-shadow: 0 0 40px rgba(255, 128, 0, 0.28);
 }
 
-/* 10. Белый 5-шаговый Конструктор Тура (Component 17 из Figma) */
+/* 10. Тёмный 5-шаговый Конструктор Тура в фирменном стиле сайта */
 .quiz-wrapper {
   position: relative;
-  border-radius: var(--radius-card);
-  background: #ffffff;
-  color: #111114;
-  padding: clamp(28px, 4.5vw, 68px);
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(16, 16, 20, 0.96) 100%);
+  color: #ffffff;
+  padding: clamp(22px, 3.6vw, 48px);
   overflow: hidden;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .quiz-bg-layer {
@@ -1881,12 +1881,12 @@
   height: 100%;
   width: 62%;
   object-fit: cover;
-  opacity: 0.24;
+  opacity: 0.2;
   transition: opacity 0.4s ease;
 }
 
 .quiz-bg-photo--step4 {
-  transform: scale(1.22); /* Убирает боковые чёрные поля quiz-bg-4.png */
+  transform: scale(1.22);
   object-position: center;
 }
 
@@ -1894,17 +1894,17 @@
   left: 0;
   right: auto;
   width: 58%;
-  opacity: 0.92;
+  opacity: 0.3;
 }
 
 .quiz-bg-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #ffffff 34%, rgba(255, 255, 255, 0.72) 66%, rgba(255, 255, 255, 0.18) 100%);
+  background: linear-gradient(90deg, rgba(16, 16, 20, 0.96) 36%, rgba(16, 16, 20, 0.78) 68%, rgba(16, 16, 20, 0.45) 100%);
 }
 
 .quiz-bg-scrim--step5 {
-  background: linear-gradient(72deg, rgba(255, 255, 255, 0.2) 32%, #ffffff 56%);
+  background: linear-gradient(72deg, rgba(16, 16, 20, 0.55) 28%, rgba(16, 16, 20, 0.96) 56%);
 }
 
 .quiz-header {
@@ -1915,21 +1915,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .quiz-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.3rem);
   font-weight: 700;
-  color: #000000;
+  color: #ffffff;
 }
 
 .quiz-subtitle {
   margin: 8px 0 0;
-  font-size: 1rem;
-  color: #7c7c85;
+  font-size: 0.98rem;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -1943,8 +1943,9 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #e9e9ee;
-  color: #55555e;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 700;
@@ -1956,13 +1957,15 @@
 
 .quiz-step-dot.is-active {
   background: var(--accent);
-  color: #ffffff;
+  border-color: var(--accent);
+  color: #0b0b0d;
   transform: scale(1.08);
 }
 
 .quiz-step-dot.is-done {
-  background: #111114;
-  color: #ffffff;
+  background: rgba(255, 128, 0, 0.22);
+  border-color: rgba(255, 128, 0, 0.45);
+  color: #ffb057;
 }
 
 .quiz-body {
@@ -2041,16 +2044,16 @@
   gap: 10px;
   padding-left: 6px;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  color: #000000;
+  color: #ffffff;
 }
 
 .quiz-bullet-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #d2d2d7;
+  background: rgba(255, 255, 255, 0.28);
   flex-shrink: 0;
 }
 
@@ -2065,24 +2068,25 @@
   gap: 12px;
   padding: 14px 18px;
   border-radius: 16px;
-  background: var(--bg-quiz-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .quiz-select {
   flex: 1 1 260px;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: #ffffff;
-  color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #1a1a20;
+  color: #ffffff;
   font-weight: 600;
 }
 
-/* Шаги 2, 3, 4: кнопки из Figma #f2f2f2 */
+/* Шаги 2, 3, 4: кнопки в тёмном стеклянном стиле */
 .quiz-options-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   max-width: 560px;
 }
 
@@ -2091,32 +2095,34 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 26px;
+  padding: 18px 24px;
   border-radius: var(--radius-quiz);
-  background: var(--bg-quiz-pill);
-  box-shadow: var(--shadow-quiz-btn);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: #000000;
+  color: #ffffff;
   text-align: left;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .quiz-pill-btn:hover {
   transform: translateY(-2px);
-  background: #eaeaf0;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
 .quiz-pill-btn.is-selected {
-  background: #111114;
+  background: rgba(255, 128, 0, 0.18);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
 .quiz-pill-hint {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: #9e9ea7;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .quiz-pill-btn.is-selected .quiz-pill-hint {
@@ -2132,14 +2138,17 @@
 .quiz-textarea {
   width: 100%;
   min-height: 140px;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: var(--radius-quiz);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #ffffff;
-  box-shadow: var(--shadow-quiz-btn);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.42);
   resize: vertical;
-  font-size: 1rem;
-  color: #111114;
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.quiz-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 /* Шаг 5: контакты */
@@ -2153,10 +2162,9 @@
 .quiz-summary-card {
   padding: 20px 22px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .quiz-summary-list {
@@ -2167,7 +2175,11 @@
   flex-direction: column;
   gap: 8px;
   font-size: 0.92rem;
-  color: #3a3a42;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.quiz-summary-list strong {
+  color: #ffffff;
 }
 
 .quiz-form-col {
@@ -2179,9 +2191,9 @@
 .quiz-watermark-phone {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3vw, 3rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
   font-weight: 700;
-  color: rgba(34, 34, 40, 0.24);
+  color: rgba(255, 255, 255, 0.18);
   line-height: 1.05;
 }
 
@@ -2190,24 +2202,23 @@
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #000000;
+  color: #ffffff;
   margin-bottom: 8px;
 }
 
 .quiz-input {
   width: 100%;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: var(--radius-quiz);
-  border: 1px solid transparent;
-  background: var(--bg-quiz-pill);
-  box-shadow: var(--shadow-quiz-inset);
-  font-size: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.48);
+  font-size: 1.02rem;
   font-weight: 600;
-  color: #111114;
+  color: #ffffff;
 }
 
 .quiz-input::placeholder {
-  color: #b4b4bc;
+  color: rgba(255, 255, 255, 0.36);
 }
 
 .quiz-footer-nav {
@@ -2222,40 +2233,39 @@
 .quiz-btn-back {
   padding: 12px 22px;
   border-radius: var(--radius-pill);
-  background: #ececf0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-display);
   font-weight: 600;
-  color: #222228;
+  color: #ffffff;
 }
 
 .quiz-btn-next {
   padding: 14px 34px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  box-shadow: var(--shadow-quiz-btn);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: linear-gradient(135deg, #ff8d1a 0%, #ff6a00 100%);
+  box-shadow: 0 10px 26px rgba(255, 128, 0, 0.32);
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  color: #000000;
+  color: #0b0b0d;
   margin-left: auto;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .quiz-btn-next:hover {
   transform: translateY(-2px);
-  background: var(--accent);
-  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(255, 128, 0, 0.45);
 }
 
 .quiz-success-box {
-  padding: 28px;
-  border-radius: 24px;
-  background: #f6f7f9;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 128, 0, 0.12);
+  border: 1px solid rgba(255, 128, 0, 0.4);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 @media (max-width: 900px) {
@@ -2271,7 +2281,7 @@
   }
 
   .quiz-bg-scrim--step5 {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(16, 16, 20, 0.9);
   }
 }
 
@@ -2609,28 +2619,18 @@ dialog.route-modal {
   margin: auto;
   padding: 0;
   width: min(94vw, 900px);
-  max-height: 90dvh;
+  max-height: 88dvh;
   border-radius: 28px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: #141418;
   color: #ffffff;
   box-shadow: 0 36px 100px rgba(0, 0, 0, 0.8);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 128, 0, 0.6) rgba(255, 255, 255, 0.05);
+  overflow: hidden;
 }
 
-dialog.route-modal::-webkit-scrollbar {
-  width: 6px;
-}
-
-dialog.route-modal::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-dialog.route-modal::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ffd000 0%, #ff8000 100%);
-  border-radius: 999px;
+dialog.route-modal[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 dialog.route-modal:modal {
@@ -2647,7 +2647,8 @@ dialog.route-modal::backdrop {
 
 .modal-hero-media {
   position: relative;
-  height: clamp(230px, 38vh, 360px);
+  flex: 0 0 auto;
+  height: clamp(200px, 32vh, 320px);
   overflow: hidden;
   background: #0c0c10;
 }
@@ -2822,10 +2823,31 @@ dialog.route-modal::backdrop {
 }
 
 .modal-content {
-  padding: 20px clamp(20px, 3.5vw, 36px) 32px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 128, 0, 0.65) rgba(255, 255, 255, 0.05);
+  padding: 20px clamp(18px, 3.5vw, 36px) 32px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffd000 0%, #ff8000 100%);
+  border-radius: 999px;
 }
 
 .modal-title {

@@ -576,8 +576,8 @@
           if (feedbackEl) {
             feedbackEl.innerHTML = `
               <div class="quiz-success-box">
-                <strong style="font-family:var(--font-display);font-size:1.15rem;color:#111114;">Заявка успешно отправлена!</strong>
-                <p style="margin:0;font-size:0.92rem;color:#3a3a42;">
+                <strong style="font-family:var(--font-display);font-size:1.15rem;color:#ffffff;">Заявка успешно отправлена!</strong>
+                <p style="margin:0;font-size:0.92rem;color:rgba(255,255,255,0.85);">
                   Спасибо, <strong>${name}</strong>! Мы получили ваш запрос по направлению <strong>${quizState.republic}</strong> (${quizState.route}, ${quizState.people}, ${quizState.days}) и скоро свяжемся с вами.
                   Для срочной связи в Нальчике: <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
                 </p>
@@ -626,6 +626,23 @@
       window.activatePlannerTab?.("quiz");
       scrollToTarget("#configurator");
       showToast("Параметры из калькулятора перенесены в заявку");
+    };
+
+    // Универсальный переход из любого инструмента к финальному шагу отправки контактов
+    window.goToContactStep = function ({ route, note } = {}) {
+      if (route) {
+        quizState.republic = "Кабардино-Балкария";
+        quizState.route = route;
+      }
+      if (note) {
+        quizState.notes = note;
+        if (notesInput) notesInput.value = note;
+      }
+      goToStep(5);
+      window.activatePlannerTab?.("quiz");
+      scrollToTarget("#configurator");
+      setTimeout(() => nameInput?.focus(), 350);
+      showToast("Финальный шаг: оставьте контакты для отправки в Telegram");
     };
 
     goToStep(1);

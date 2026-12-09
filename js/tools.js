@@ -64,9 +64,14 @@
             <strong style="color:#ffb057;">Топ-точки:</strong> ${gorge.spots.join(" · ")}
           </p>
         </div>
-        <button class="btn-shimmer" type="button" data-open-gorge-route="${gorge.routeId}" style="width:100%;">
-          Открыть паспорт маршрута →
-        </button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="tool-chip" type="button" data-open-gorge-route="${gorge.routeId}" style="flex:1 1 150px;text-align:center;">
+            Паспорт маршрута
+          </button>
+          <button class="btn-shimmer" type="button" data-send-gorge="${gorge.title}" style="flex:1 1 180px;">
+            Оставить контакты →
+          </button>
+        </div>
       `;
 
       const openBtn = panel.querySelector("[data-open-gorge-route]");
@@ -75,6 +80,16 @@
           if (typeof window.openRouteModal === "function") {
             window.openRouteModal(gorge.routeId);
           }
+        });
+      }
+
+      const sendBtn = panel.querySelector("[data-send-gorge]");
+      if (sendBtn) {
+        sendBtn.addEventListener("click", () => {
+          window.goToContactStep?.({
+            route: gorge.title,
+            note: `Выбрано в радаре ущелий: ${gorge.title} (${gorge.distance}, ${gorge.time})`
+          });
         });
       }
     }
@@ -143,7 +158,18 @@
         <div style="margin-top:8px;font-size:0.8rem;color:rgba(255,255,255,0.62);">
           Золотой час фото: <strong>${s.sun}</strong> · УФ-индекс: <strong>${uv}</strong>
         </div>
+        <button class="btn-shimmer" type="button" id="weather-send-btn" style="margin-top:14px;width:100%;">
+          Подобрать тур на ${s.label.toLowerCase()} — оставить контакты →
+        </button>
       `;
+
+      const weatherSendBtn = document.getElementById("weather-send-btn");
+      weatherSendBtn?.addEventListener("click", () => {
+        window.goToContactStep?.({
+          route: `${altNames[currentAlt]} (${currentAlt} м)`,
+          note: `Сезон: ${s.label}, ориентир высоты: ${currentAlt} м (${altNames[currentAlt]})`
+        });
+      });
     }
 
     seasonsWrap.addEventListener("click", (e) => {
@@ -309,9 +335,14 @@
               <strong style="display:block;font-family:var(--font-display);font-size:1.02rem;color:#fff;margin:4px 0;">${route.name}</strong>
               <p style="margin:0;font-size:0.82rem;color:rgba(255,255,255,0.68);line-height:1.35;">${route.summary}</p>
             </div>
-            <button class="tool-chip" type="button" data-vibe-open="${route.id}" style="align-self:flex-start;">
-              Открыть маршрут →
-            </button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="tool-chip" type="button" data-vibe-open="${route.id}">
+                Паспорт
+              </button>
+              <button class="btn-shimmer" type="button" data-vibe-send="${route.name} (${route.altitude})" style="padding:8px 14px;font-size:0.8rem;">
+                Оставить контакты →
+              </button>
+            </div>
           </div>
         `
         )
@@ -322,6 +353,15 @@
           if (typeof window.openRouteModal === "function") {
             window.openRouteModal(btn.dataset.vibeOpen);
           }
+        });
+      });
+
+      matchesEl.querySelectorAll("[data-vibe-send]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.goToContactStep?.({
+            route: btn.dataset.vibeSend,
+            note: `Подобрано по вайбу: ${btn.dataset.vibeSend}`
+          });
         });
       });
     }
@@ -401,7 +441,22 @@
       if (!btn) return;
       mode = btn.dataset.mode;
       modesWrap.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderList();
+      const checklistSendBtn = document.getElementById("checklist-send-btn");
+    if (checklistSendBtn) {
+      checklistSendBtn.addEventListener("click", () => {
+        const modeNames = {
+          day: "1 день на авто",
+          high: "Высокогорье 2500+ м",
+          border: "Погранзона (Безенги / Адыр-Су)",
+          winter: "Зима и ледники"
+        };
+        window.goToContactStep?.({
+          note: `Подготовка по чек-листу: ${modeNames[mode] || mode}`
+        });
+      });
+    }
+
+    renderList();
     });
 
     if (copyBtn) {
@@ -416,6 +471,21 @@
         } catch {
           window.showToast?.("Список готов — отметьте пункты перед выездом");
         }
+      });
+    }
+
+    const checklistSendBtn = document.getElementById("checklist-send-btn");
+    if (checklistSendBtn) {
+      checklistSendBtn.addEventListener("click", () => {
+        const modeNames = {
+          day: "1 день на авто",
+          high: "Высокогорье 2500+ м",
+          border: "Погранзона (Безенги / Адыр-Су)",
+          winter: "Зима и ледники"
+        };
+        window.goToContactStep?.({
+          note: `Подготовка по чек-листу: ${modeNames[mode] || mode}`
+        });
       });
     }
 
