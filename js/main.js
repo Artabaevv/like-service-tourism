@@ -282,6 +282,8 @@
 
       window.lsLenis?.stop();
       dialog.showModal();
+      const modalContent = document.getElementById("route-modal-content");
+      if (modalContent) modalContent.scrollTop = 0;
     };
 
     if (closeBtn) {
@@ -579,7 +581,7 @@
                 <strong style="font-family:var(--font-display);font-size:1.15rem;color:#ffffff;">Заявка успешно отправлена!</strong>
                 <p style="margin:0;font-size:0.92rem;color:rgba(255,255,255,0.85);">
                   Спасибо, <strong>${name}</strong>! Мы получили ваш запрос по направлению <strong>${quizState.republic}</strong> (${quizState.route}, ${quizState.people}, ${quizState.days}) и скоро свяжемся с вами.
-                  Для срочной связи в Нальчике: <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
+                  Для срочной связи в Нальчике: <a href="tel:+79289134666" style="color:#ff8000;font-weight:700;">8 (928) 913-46-66</a>.
                 </p>
               </div>
             `;
@@ -591,7 +593,7 @@
             feedbackEl.innerHTML = `
               <p style="color:#d93025;font-weight:600;margin:0;">
                 Не удалось отправить заявку автоматически. Пожалуйста, позвоните нам напрямую:
-                <a href="tel:+79674166667" style="color:#ff8000;font-weight:700;">+7 (967) 416-66-67</a>.
+                <a href="tel:+79289134666" style="color:#ff8000;font-weight:700;">8 (928) 913-46-66</a>.
               </p>
             `;
           }

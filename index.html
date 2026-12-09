@@ -49,6 +49,7 @@
       </nav>
 
       <div class="header-actions">
+        <a class="header-phone" href="tel:+79289134666" aria-label="Позвонить по номеру 8 928 913-46-66">8 (928) 913-46-66</a>
         <a class="btn-shimmer header-cta-desktop magnetic-btn" href="#configurator">Подобрать тур</a>
         <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
@@ -125,6 +126,7 @@
             <a class="hero-chip" href="#routes">11 маршрутов по КБР</a>
             <a class="hero-chip" href="#expedition">Высотный профиль</a>
             <a class="hero-chip" href="#tools">Радар ущелий и бюджет</a>
+            <a class="hero-chip hero-chip--b2b" href="#configurator">Подходит для юрлиц · договор и безнал</a>
           </div>
           <a class="hero-scroll-hint" href="#about">
             <span>Листайте вниз</span>
@@ -142,6 +144,7 @@
           <p class="hero-mobile-kicker">ЗАЧЕМ ВАМ ШВЕЙЦАРИЯ, КОГДА ЕСТЬ</p>
           <p class="hero-mobile-title">КАБАРДИНО-БАЛКАРИЯ</p>
           <p class="hero-mobile-sub">Туры для компаний по Северному Кавказу — от Нальчика до ледников Эльбруса и Безенги.</p>
+          <span class="hero-b2b-inline">Подходит для юрлиц · договор и безнал</span>
           <div class="hero-mobile-cta-row">
             <a class="btn-shimmer" href="#routes">Смотреть маршруты КБР</a>
             <a class="hero-chip" href="#configurator">Собрать тур</a>
@@ -605,7 +608,7 @@
                     </div>
 
                     <form class="quiz-form-col" id="quiz-lead-form" novalidate>
-                      <p class="quiz-watermark-phone" aria-hidden="true">+7 (967) 416-66-67</p>
+                      <p class="quiz-watermark-phone" aria-hidden="true">8 (928) 913-46-66</p>
 
                       <div class="quiz-input-group">
                         <label for="lead-name">Имя</label>
@@ -901,7 +904,7 @@
         <h2 class="contacts-title">Контакты</h2>
         <p class="contacts-item">360001, Кабардино-Балкарская Республика, г. Нальчик</p>
         <a class="contacts-item" href="mailto:likeservice000@yandex.ru">likeservice000@yandex.ru</a>
-        <a class="contacts-item" href="tel:+79674166667">+7 (967) 416-66-67</a>
+        <a class="contacts-item" href="tel:+79289134666">8 (928) 913-46-66</a>
 
         <img class="footer-logo" src="assets/figma/logo-footer.svg" alt="Like Service" width="194" height="60" loading="lazy">
 
@@ -963,7 +966,7 @@
   </footer>
 
   <!-- Нативный модальный диалог «Паспорт маршрута» (Modern Web Guidance) -->
-  <dialog class="route-modal" id="route-modal" closedby="any" aria-labelledby="route-modal-title">
+  <dialog class="route-modal" id="route-modal" closedby="any" aria-labelledby="route-modal-title" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
     <div class="modal-hero-media">
       <div class="modal-gallery-track" id="route-modal-gallery" aria-label="Фотолента локации — листайте пальцами"></div>
       <div class="modal-hero-scrim" aria-hidden="true"></div>
@@ -973,7 +976,7 @@
       <div class="modal-gallery-dots" id="route-modal-dots" aria-label="Индикатор фотографий"></div>
       <button class="modal-close-btn" id="route-modal-close" type="button" aria-label="Закрыть окно">✕</button>
     </div>
-    <div class="modal-content">
+    <div class="modal-content" id="route-modal-content" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div>
         <span class="eyebrow" id="route-modal-district">Черекский район · КБР</span>
         <h1 class="modal-title" id="route-modal-title">БЕЗЕНГИ</h1>
